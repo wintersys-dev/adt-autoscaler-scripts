@@ -1,0 +1,113 @@
+#!/bin/sh
+#: Name:        list_vpcs.sh
+#: Purpose:     Lists all active Linode Virtual Private Clouds (VPCs) in a region via linode-cli.
+#: Author:      Peter Winter
+#: Date:        16/12/2026
+#: Version:     1.0
+#:
+#: Usage:       list_vpcs.sh <region>
+#:              list_vpcs.sh [-h|--help]
+#:              Parameters:
+#:              $1         [Required] Targeted geographic Linode region identifier (e.g., us-east, eu-west)
+#:              Environment:
+#:              HOME       Resolved automatically from /home/homedir.dat and exported
+#:              Dependencies:
+#:              - /home/homedir.dat
+#:              - ${HOME}/utilities/config/ExtractConfigValue.sh
+#:              - /usr/local/bin/linode-cli
+#:              - External binaries: cat, echo, grep, cut
+#:              Exit Codes:
+#:              0          Regional VPC JSON array printed to stdout
+#:              1          Missing /home/homedir.dat, missing argument, missing TOKEN/binaries, or CLI failure
+###################################################################################
+# License Agreement:
+# This file is part of The Wintersys Agile Deployment Toolkit.
+# The Agile Deployment Toolkit is free software: you can redistribute it and/or modify
+# it under the terms of the GNU General Public License as published by
+# the Free Software Foundation, either version 3 of the License, or
+# (at your option) any later version.
+# The Agile Deployment Toolkit is distributed in the hope that it will be useful,
+# but WITHOUT ANY WARRANTY; without even the implied warranty of
+# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+# GNU General Public License for more details.
+# You should have received a copy of the GNU General Public License
+# along with The Agile Deployment Toolkit.  If not, see <http://gnu.org>.
+####################################################################################
+set -e
+
+# Resolve the server toolkit root directory from /home/homedir.dat
+if [ -r /home/homedir.dat ]
+then
+	HOME="$(cat /home/homedir.dat)"
+	[ -r "${HOME}/utilities/config/Environment.sh" ] && . "${HOME}/utilities/config/Environment.sh"
+
+	if [ "${1}" = "-h" ] || [ "${1}" = "--help" ]
+	then
+		"${GREP:-grep}" '^#:' "$0" | "${CUT:-cut}" -c 4-
+		exit 0
+	fi
+
+	export HOME
+else
+	echo "Application root configuration file missing at /home/homedir.dat" >&2
+	exit 1
+fi
+
+extract_config_value_script="${HOME}/utilities/config/ExtractConfigValue.sh"
+
+if [ -z "${HOME}" ] || [ ! -d "${HOME}" ]
+then
+	"${ECHO}" "Error: Resolved HOME directory '${HOME}' is invalid." >&2
+	exit 1
+fi
+
+if [ -z "${1}" ]
+then
+	"${ECHO}" "Error: Region argument is required." >&2
+	"${ECHO}" "Usage: ${0} <region>" >&2
+	exit 1
+fi
+
+region="${1}"
+
+extract_script="${extract_config_value_script}"
+if [ ! -x "${extract_script}" ]
+then
+	"${ECHO}" "Error: ExtractConfigValue.sh missing or not executable at ${extract_script}" >&2
+	exit 1
+fi
+
+set +e
+TOKEN="$("${extract_script}" 'TOKEN')"
+set -e
+
+if [ -z "${TOKEN}" ]
+then
+	"${ECHO}" "Error: Failed to fetch required context variable (TOKEN)." >&2
+	exit 1
+fi
+
+if [ ! -x /usr/local/bin/linode-cli ]
+then
+	"${ECHO}" "Error: /usr/local/bin/linode-cli not found or not executable." >&2
+	exit 1
+fi
+
+trap 'unset LINODE_CLI_TOKEN' EXIT INT TERM
+export LINODE_CLI_TOKEN="${TOKEN}"
+
+set +e
+/usr/local/bin/linode-cli --no-defaults --json vpcs list --region "${region}"
+exit_code="$?"
+set -e
+
+unset LINODE_CLI_TOKEN
+trap - EXIT INT TERM
+
+if [ "${exit_code}" -ne 0 ]
+then
+	"${ECHO}" "Error: linode-cli vpcs list failed with exit code ${exit_code}." >&2
+	exit "${exit_code}"
+fi
+
+exit 0
