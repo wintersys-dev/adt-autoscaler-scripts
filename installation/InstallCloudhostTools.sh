@@ -23,14 +23,6 @@
 ############################################################################
 set -e
 
-extract_config_value_script="${HOME}/utilities/config/ExtractConfigValue.sh"
-install_doctl_script="${HOME}/installation/InstallDoctl.sh"
-install_exo_script="${HOME}/installation/InstallExo.sh"
-extract_build_style_values_script="${HOME}/utilities/config/ExtractBuildStyleValues.sh"
-install_linode_cli_script="${HOME}/installation/InstallLinodeCLI.sh"
-install_go_script="${HOME}/installation/InstallGo.sh"
-install_vultr_script="${HOME}/installation/InstallVultr.sh"
-
 HOME="$(cat /home/homedir.dat)"
 [ -r "${HOME}/utilities/config/Environment.sh" ] && . "${HOME}/utilities/config/Environment.sh"
 
@@ -39,6 +31,14 @@ then
 	"${GREP:-grep}" '^#:' "$0" | "${CUT:-cut}" -c 4-
 	exit 0
 fi
+
+extract_config_value_script="${HOME}/utilities/config/ExtractConfigValue.sh"
+install_doctl_script="${HOME}/installation/InstallDoctl.sh"
+install_exo_script="${HOME}/installation/InstallExo.sh"
+extract_build_style_values_script="${HOME}/utilities/config/ExtractBuildStyleValues.sh"
+install_linode_cli_script="${HOME}/installation/InstallLinodeCLI.sh"
+install_go_script="${HOME}/installation/InstallGo.sh"
+install_vultr_script="${HOME}/installation/InstallVultr.sh"
 
 if [ "${1}" != "" ]
 then
