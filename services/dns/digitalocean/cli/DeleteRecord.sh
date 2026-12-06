@@ -23,8 +23,6 @@
 ############################################################################
 set -e
 
-extract_config_value_script="${HOME}/utilities/config/ExtractConfigValue.sh"
-
 HOME="$(cat /home/homedir.dat)"
 [ -r "${HOME}/utilities/config/Environment.sh" ] && . "${HOME}/utilities/config/Environment.sh"
 
@@ -33,6 +31,8 @@ then
 	"${GREP:-grep}" '^#:' "$0" | "${CUT:-cut}" -c 4-
 	exit 0
 fi
+
+extract_config_value_script="${HOME}/utilities/config/ExtractConfigValue.sh"
 
 domainurl="$("${extract_config_value_script}" 'WEBSITEURL' | "${CUT}" -d'.' -f2-)"
 recordid="${2}"
