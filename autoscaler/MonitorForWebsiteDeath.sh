@@ -23,6 +23,15 @@
 ############################################################################
 set -e
 
+HOME="$(cat /home/homedir.dat)"
+[ -r "${HOME}/utilities/config/Environment.sh" ] && . "${HOME}/utilities/config/Environment.sh"
+
+if [ "${1}" = "-h" ] || [ "${1}" = "--help" ]
+then
+	"${GREP:-grep}" '^#:' "$0" | "${CUT:-cut}" -c 4-
+	exit 0
+fi
+
 extract_config_value_script="${HOME}/utilities/config/ExtractConfigValue.sh"
 select_head_file_script="${HOME}/autoscaler/SelectHeadFile.sh"
 get_server_public_ip_address_by_private_ip_address_script="${HOME}/services/server/GetServerPublicIPAddressByPrivateIPAddress.sh"
@@ -34,14 +43,7 @@ adjust_d_baa_s_firewall_script="${HOME}/services/dbaas/AdjustDBaaSFirewall.sh"
 get_dnsi_ps_script="${HOME}/autoscaler/GetDNSIPs.sh"
 add_ip_to_dns_script="${HOME}/autoscaler/AddIPToDNS.sh"
 
-HOME="$(cat /home/homedir.dat)"
-[ -r "${HOME}/utilities/config/Environment.sh" ] && . "${HOME}/utilities/config/Environment.sh"
 
-if [ "${1}" = "-h" ] || [ "${1}" = "--help" ]
-then
-	"${GREP:-grep}" '^#:' "$0" | "${CUT:-cut}" -c 4-
-	exit 0
-fi
 
 CLOUDHOST="$("${extract_config_value_script}" 'CLOUDHOST')"
 
