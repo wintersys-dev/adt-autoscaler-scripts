@@ -23,10 +23,6 @@
 ############################################################################
 set -e
 
-extract_config_value_script="${HOME}/utilities/config/ExtractConfigValue.sh"
-delete_from_datastore_script="${HOME}/services/datastore/operations/DeleteFromDatastore.sh"
-put_to_datastore_script="${HOME}/services/datastore/operations/PutToDatastore.sh"
-
 HOME="$(cat /home/homedir.dat)"
 [ -r "${HOME}/utilities/config/Environment.sh" ] && . "${HOME}/utilities/config/Environment.sh"
 
@@ -35,6 +31,10 @@ then
 	"${GREP:-grep}" '^#:' "$0" | "${CUT:-cut}" -c 4-
 	exit 0
 fi
+
+extract_config_value_script="${HOME}/utilities/config/ExtractConfigValue.sh"
+delete_from_datastore_script="${HOME}/services/datastore/operations/DeleteFromDatastore.sh"
+put_to_datastore_script="${HOME}/services/datastore/operations/PutToDatastore.sh"
 
 CLOUDHOST="$("${extract_config_value_script}" 'CLOUDHOST')"
 BUILD_IDENTIFIER="$("${extract_config_value_script}" 'BUILDIDENTIFIER')"
