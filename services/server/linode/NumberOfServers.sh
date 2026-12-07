@@ -55,7 +55,6 @@ else
 fi
 
 extract_config_value_script="${HOME}/utilities/config/ExtractConfigValue.sh"
-list_instances_script="${HOME}/services/server/linode/${orchestration_tool}/list_instances.sh"
 
 if [ -z "${HOME}" ] || [ ! -d "${HOME}" ]
 then
@@ -102,6 +101,8 @@ then
 	"${ECHO}" "Error: Failed to retrieve REGION configuration value." >&2
 	exit 1
 fi
+
+list_instances_script="${HOME}/services/server/linode/${orchestration_tool}/list_instances.sh"
 
 list_script="${list_instances_script}"
 if [ ! -x "${list_script}" ]
