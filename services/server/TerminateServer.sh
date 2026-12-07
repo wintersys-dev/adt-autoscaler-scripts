@@ -54,7 +54,6 @@ else
 fi
 
 extract_config_value_script="${HOME}/utilities/config/ExtractConfigValue.sh"
-terminate_server_script="${HOME}/services/server/${CLOUDHOST}/TerminateServer.sh"
 
 if [ -z "${HOME}" ] || [ ! -d "${HOME}" ]
 then
@@ -93,6 +92,9 @@ then
 	"${ECHO}" "Error: Failed to retrieve CLOUDHOST configuration value." >&2
 	exit 1
 fi
+
+terminate_server_script="${HOME}/services/server/${CLOUDHOST}/TerminateServer.sh"
+
 
 script_path="${terminate_server_script}"
 
