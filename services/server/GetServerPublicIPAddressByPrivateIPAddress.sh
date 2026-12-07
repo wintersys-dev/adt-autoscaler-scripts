@@ -54,7 +54,6 @@ else
 fi
 
 extract_config_value_script="${HOME}/utilities/config/ExtractConfigValue.sh"
-get_server_public_ip_address_by_private_ip_address_script="${HOME}/services/server/${CLOUDHOST}/GetServerPublicIPAddressByPrivateIPAddress.sh"
 
 if [ -z "${HOME}" ] || [ ! -d "${HOME}" ]
 then
@@ -93,6 +92,8 @@ then
 	"${ECHO}" "Error: Failed to retrieve CLOUDHOST configuration value." >&2
 	exit 1
 fi
+
+get_server_public_ip_address_by_private_ip_address_script="${HOME}/services/server/${CLOUDHOST}/GetServerPublicIPAddressByPrivateIPAddress.sh"
 
 script_path="${get_server_public_ip_address_by_private_ip_address_script}"
 
