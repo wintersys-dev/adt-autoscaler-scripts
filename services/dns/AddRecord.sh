@@ -53,7 +53,6 @@ else
 fi
 
 extract_config_value_script="${HOME}/utilities/config/ExtractConfigValue.sh"
-add_record_script="${HOME}/services/dns/${DNS_CHOICE}/AddRecord.sh"
 
 if [ -z "${1}" ] || [ -z "${2}" ]
 then
@@ -75,6 +74,7 @@ then
 	exit 1
 fi
 
+add_record_script="${HOME}/services/dns/${DNS_CHOICE}/AddRecord.sh"
 script_path="${add_record_script}"
 
 if [ ! -f "${script_path}" ]
