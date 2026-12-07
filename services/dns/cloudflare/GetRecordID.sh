@@ -54,7 +54,6 @@ else
 fi
 
 extract_config_value_script="${HOME}/utilities/config/ExtractConfigValue.sh"
-get_record_id_script="${HOME}/services/dns/${DNS_CHOICE}/${orchestration_tool}/get_record_id.sh"
 
 if [ -z "${1}" ] || [ -z "${2}" ]
 then
@@ -90,6 +89,8 @@ then
 	"${ECHO}" "Error: ORCHESTRATION_TOOL not found in ${software_file}" >&2
 	exit 1
 fi
+
+get_record_id_script="${HOME}/services/dns/${DNS_CHOICE}/${orchestration_tool}/get_record_id.sh"
 
 if [ ! -d "${HOME}/services/dns/${DNS_CHOICE}/${orchestration_tool}" ]
 then
