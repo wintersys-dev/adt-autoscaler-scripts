@@ -54,7 +54,6 @@ else
 fi
 
 extract_config_value_script="${HOME}/utilities/config/ExtractConfigValue.sh"
-get_record_id_script="${HOME}/services/dns/${DNS_CHOICE}/GetRecordID.sh"
 
 if [ -z "${1}" ] || [ -z "${2}" ]
 then
@@ -76,6 +75,7 @@ then
 	exit 1
 fi
 
+get_record_id_script="${HOME}/services/dns/${DNS_CHOICE}/GetRecordID.sh"
 script_path="${get_record_id_script}"
 
 if [ ! -f "${script_path}" ]
