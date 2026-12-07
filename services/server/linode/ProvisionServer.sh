@@ -64,6 +64,22 @@ else
 	exit 1
 fi
 
+software_file="${HOME}/runtime/software.dat"
+if [ ! -r "${software_file}" ]
+then
+	"${ECHO}" "Error: Cannot read software configuration file at ${software_file}" >&2
+	exit 1
+fi
+
+orchestration_tool="$(${AWK} -F':' '/^ORCHESTRATION_TOOL:/ {print $NF}' "${software_file}" 2>/dev/null | "${TR}" -d ' ')"
+if [ -z "${orchestration_tool}" ]
+then
+	"${ECHO}" "Error: ORCHESTRATION_TOOL not found in ${software_file}" >&2
+	exit 1
+fi
+
+driver_dir="${HOME}/services/server/linode/${orchestration_tool}"
+
 extract_config_value_script="${HOME}/utilities/config/ExtractConfigValue.sh"
 list_vpcs_script="${driver_dir}/list_vpcs.sh"
 create_vpc_script="${driver_dir}/create_vpc.sh"
@@ -120,27 +136,12 @@ then
 	exit 1
 fi
 
-software_file="${HOME}/runtime/software.dat"
-if [ ! -r "${software_file}" ]
-then
-	"${ECHO}" "Error: Cannot read software configuration file at ${software_file}" >&2
-	exit 1
-fi
-
-orchestration_tool="$(${AWK} -F':' '/^ORCHESTRATION_TOOL:/ {print $NF}' "${software_file}" 2>/dev/null | "${TR}" -d ' ')"
-if [ -z "${orchestration_tool}" ]
-then
-	"${ECHO}" "Error: ORCHESTRATION_TOOL not found in ${software_file}" >&2
-	exit 1
-fi
-
 if [ ! -x /usr/bin/jq ]
 then
 	"${ECHO}" "Error: ${JQ} not found or not executable." >&2
 	exit 1
 fi
 
-driver_dir="${HOME}/services/server/linode/${orchestration_tool}"
 for req_script in list_vpcs.sh create_vpc.sh list_subnets.sh create_instance.sh
 do
 	if [ ! -x "${driver_dir}/${req_script}" ]
