@@ -55,8 +55,6 @@ else
 fi
 
 extract_config_value_script="${HOME}/utilities/config/ExtractConfigValue.sh"
-get_domains_script="${HOME}/services/dns/linode/${orchestration_tool}/get_domains.sh"
-delete_record_script="${HOME}/services/dns/linode/${orchestration_tool}/delete_record.sh"
 
 if [ -z "${1}" ] || [ -z "${2}" ]
 then
@@ -91,6 +89,9 @@ if [ ! -d "${HOME}/services/dns/${DNS_CHOICE}/${orchestration_tool}" ]
 then
 	orchestration_tool="api"
 fi
+
+get_domains_script="${HOME}/services/dns/linode/${orchestration_tool}/get_domains.sh"
+delete_record_script="${HOME}/services/dns/linode/${orchestration_tool}/delete_record.sh"
 
 set +e
 domain_json="$("${get_domains_script}")"
