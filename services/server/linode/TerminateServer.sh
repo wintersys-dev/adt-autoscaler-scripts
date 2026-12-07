@@ -57,6 +57,21 @@ else
 	exit 1
 fi
 
+software_file="${HOME}/runtime/software.dat"
+if [ ! -r "${software_file}" ]
+then
+	"${ECHO}" "Error: Cannot read software configuration file at ${software_file}" >&2
+	exit 1
+fi
+
+orchestration_tool="$(${AWK} -F':' '/^ORCHESTRATION_TOOL:/ {print $NF}' "${software_file}" 2>/dev/null | "${TR}" -d ' ')"
+if [ -z "${orchestration_tool}" ]
+then
+	"${ECHO}" "Error: ORCHESTRATION_TOOL not found in ${software_file}" >&2
+	exit 1
+fi
+
+driver_dir="${linode_dir}/${orchestration_tool}"
 get_server_name_script="${linode_dir}/GetServerName.sh"
 list_server_i_ds_script="${linode_dir}/ListServerIDs.sh"
 shutdown_instance_script="${driver_dir}/shutdown_instance.sh"
@@ -84,22 +99,7 @@ then
 	exit 1
 fi
 
-software_file="${HOME}/runtime/software.dat"
-if [ ! -r "${software_file}" ]
-then
-	"${ECHO}" "Error: Cannot read software configuration file at ${software_file}" >&2
-	exit 1
-fi
-
-orchestration_tool="$(${AWK} -F':' '/^ORCHESTRATION_TOOL:/ {print $NF}' "${software_file}" 2>/dev/null | "${TR}" -d ' ')"
-if [ -z "${orchestration_tool}" ]
-then
-	"${ECHO}" "Error: ORCHESTRATION_TOOL not found in ${software_file}" >&2
-	exit 1
-fi
-
 linode_dir="${HOME}/services/server/linode"
-driver_dir="${linode_dir}/${orchestration_tool}"
 
 for req_script in \
 "${get_server_name_script}" \
