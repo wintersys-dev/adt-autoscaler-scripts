@@ -58,13 +58,12 @@ else
 	exit 1
 fi
 
+
 extract_config_value_script="${HOME}/utilities/config/ExtractConfigValue.sh"
 extract_config_values_script="${HOME}/utilities/config/ExtractConfigValues.sh"
 extract_build_style_values_script="${HOME}/utilities/config/ExtractBuildStyleValues.sh"
 list_from_datastore_script="${HOME}/services/datastore/operations/ListFromDatastore.sh"
-list_database_script="${HOME}/services/dbaas/${CLOUDHOST}/${orchestration_tool}/${database_engine}/list_database.sh"
 get_server_public_ip_addresses_script="${HOME}/services/server/GetServerPublicIPAddresses.sh"
-update_database_firewall_script="${HOME}/services/dbaas/${CLOUDHOST}/${orchestration_tool}/${database_engine}/update_database_firewall.sh"
 
 if [ -z "${HOME}" ] || [ ! -d "${HOME}" ]
 then
@@ -82,11 +81,11 @@ set +e
 TOKEN="$("${config_extractor}" 'TOKEN')"
 BUILD_IDENTIFIER="$("${config_extractor}" 'BUILDIDENTIFIER')"
 REGION="$("${config_extractor}" 'REGION')"
-CLOUDHOST="$("${config_extractor}" 'CLOUDHOST')"
 MULTI_REGION="$("${config_extractor}" 'MULTIREGION')"
 PRIMARY_REGION="$("${config_extractor}" 'PRIMARYREGION')"
 VPC_IP_RANGE="$("${config_extractor}" 'VPCIPRANGE')"
 DATABASE_DBAAS_INSTALLATION_TYPE="$("${config_extractor}" 'DATABASEDBaaSINSTALLATIONTYPE')"
+
 [ -z "${DATABASE_DBAAS_INSTALLATION_TYPE}" ] && DATABASE_DBAAS_INSTALLATION_TYPE="$("${config_extractor}" 'DATABASE_DBAAS_INSTALLATION_TYPE')"
 set -e
 
@@ -102,6 +101,9 @@ case "${DATABASE_DBAAS_INSTALLATION_TYPE}" in
 		database_engine="postgres"
 		;;
 esac
+
+list_database_script="${HOME}/services/dbaas/${CLOUDHOST}/${orchestration_tool}/${database_engine}/list_database.sh"
+update_database_firewall_script="${HOME}/services/dbaas/${CLOUDHOST}/${orchestration_tool}/${database_engine}/update_database_firewall.sh"
 
 set +e
 orchestration_tool="$("${style_extractor}" "ORCHESTRATION_TOOL" | ${AWK} -F':' '{print $NF}')"
