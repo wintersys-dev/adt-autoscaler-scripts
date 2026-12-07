@@ -41,7 +41,6 @@ else
 fi
 
 extract_config_value_script="${HOME}/utilities/config/ExtractConfigValue.sh"
-get_vpc_ips_script="${HOME}/services/server/linode/${orchestration_tool}/get_vpc_ips.sh"
 
 # Input validation
 if [ -z "${1}" ]
@@ -72,6 +71,8 @@ then
 	"${ECHO}" "Error: ORCHESTRATION_TOOL not found in ${software_file}"  >&2
 	exit 1
 fi
+
+get_vpc_ips_script="${HOME}/services/server/linode/${orchestration_tool}/get_vpc_ips.sh"
 
 # Temporary disable set -e to evaluate curl transaction pipeline failures manually
 set +e
