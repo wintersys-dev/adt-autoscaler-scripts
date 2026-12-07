@@ -53,7 +53,6 @@ else
 fi
 
 extract_config_value_script="${HOME}/utilities/config/ExtractConfigValue.sh"
-get_zone_id_script="${HOME}/services/dns/${DNS_CHOICE}/${orchestration_tool}/get_zone_id.sh"
 
 if [ -z "${1}" ]
 then
@@ -93,6 +92,8 @@ if [ ! -d "${HOME}/services/dns/${DNS_CHOICE}/${orchestration_tool}" ]
 then
 	orchestration_tool="api"
 fi
+
+get_zone_id_script="${HOME}/services/dns/${DNS_CHOICE}/${orchestration_tool}/get_zone_id.sh"
 
 set +e
 "${get_zone_id_script}" "${zone_name}"
