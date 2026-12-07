@@ -37,7 +37,6 @@ fi
 
 extract_config_value_script="${HOME}/utilities/config/ExtractConfigValue.sh"
 get_server_private_ip_addresses_script="${HOME}/services/server/GetServerPrivateIPAddresses.sh"
-remove_old_ip_from_reverse_proxy_ip_list_script="/home/${SERVER_USER}/services/webserver/configuration/reverseproxy/RemoveOldIPFromReverseProxyIPList.sh"
 delete_from_datastore_script="${HOME}/services/datastore/config/wrapper/DeleteFromDatastore.sh"
 
 export HOME="$(cat /home/homedir.dat)"
@@ -53,6 +52,7 @@ SUDO=" DEBIAN_FRONTEND=noninteractive ${ECHO} ${SERVER_USER_PASSWORD} | ${SUDO} 
 
 webserver_ip="${1}"
 
+remove_old_ip_from_reverse_proxy_ip_list_script="/home/${SERVER_USER}/services/webserver/configuration/reverseproxy/RemoveOldIPFromReverseProxyIPList.sh"
 proxy_ip_addresses="$("${get_server_private_ip_addresses_script}" "rp-")"
 
 for ip_address in ${proxy_ip_addresses}
