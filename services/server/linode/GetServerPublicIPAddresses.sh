@@ -40,7 +40,6 @@ else
 fi
 
 extract_config_value_script="${HOME}/utilities/config/ExtractConfigValue.sh"
-list_instances_script="${HOME}/services/server/linode/${orchestration_tool}/list_instances.sh"
 
 # Input validation
 if [ -z "${1}" ]
@@ -71,6 +70,8 @@ then
 	"${ECHO}" "Error: ORCHESTRATION_TOOL not found in ${software_file}" >&2
 	exit 1
 fi
+
+list_instances_script="${HOME}/services/server/linode/${orchestration_tool}/list_instances.sh"
 
 set +e
 response="$("${list_instances_script}" "${REGION}")"
