@@ -54,8 +54,6 @@ else
 fi
 
 extract_config_value_script="${HOME}/utilities/config/ExtractConfigValue.sh"
-get_domains_script="${HOME}/services/dns/linode/${orchestration_tool}/get_domains.sh"
-get_record_ids_script="${HOME}/services/dns/linode/${orchestration_tool}/get_record_ids.sh"
 
 if [ -z "${1}" ]
 then
@@ -90,6 +88,9 @@ if [ ! -d "${HOME}/services/dns/${DNS_CHOICE}/${orchestration_tool}" ]
 then
 	orchestration_tool="api"
 fi
+
+get_domains_script="${HOME}/services/dns/linode/${orchestration_tool}/get_domains.sh"
+get_record_ids_script="${HOME}/services/dns/linode/${orchestration_tool}/get_record_ids.sh"
 
 set +e
 domain_json="$("${get_domains_script}")"
