@@ -7,12 +7,12 @@
 #:
 #: Usage:       DeleteRecord.sh <record_id> <website_url>
 #:              DeleteRecord.sh [-h|--help]
-#:              Parameters:
+#: Parameters:
 #:              $1         [Required] Unique Cloudflare identifier of the target DNS record
 #:              $2         [Required] Target website Fully Qualified Domain Name (e.g., "://domain.com")
-#:              Environment:
+#: Environment:
 #:              HOME       Resolved automatically from /home/homedir.dat
-#:              Dependencies:
+#: Dependencies:
 #:              - /home/homedir.dat
 #:              - ${HOME}/runtime/software.dat
 #:              - ${HOME}/utilities/config/ExtractConfigValue.sh
