@@ -51,9 +51,10 @@ else
 fi
 
 extract_config_value_script="${HOME}/utilities/config/ExtractConfigValue.sh"
-get_provider_url_script="${HOME}/services/git/${repository_provider}/GetProviderURL.sh"
 
 repository_provider="$("${extract_config_value_script}" 'APPLICATIONREPOSITORYPROVIDER')"
+
+get_provider_url_script="${HOME}/services/git/${repository_provider}/GetProviderURL.sh"
 
 # Verify provider sub-driver script exists and is executable before delegating
 provider_script="${get_provider_url_script}"
@@ -69,6 +70,8 @@ then
 	"${ECHO}" "Error: Git provider script at ${provider_script} is not executable." >&2
 	exit 1
 fi
+
+
 
 # Delegate clone operation to the provider-specific sub-driver
 set +e
