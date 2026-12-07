@@ -59,6 +59,8 @@ exec 2>>${HOME}/logs/dead_or_alive_reverse_proxy/${err_file}
 
 probe_by_curl()
 {
+	ip="${1}"
+	
 	probecount="0"
 	status="down"
 	file="$("${select_head_file_script}")"
@@ -111,6 +113,6 @@ then
 
 	for ip in ${ips}
 	do
-		probe_by_curl
+		probe_by_curl ${ip}
 	done
 fi
