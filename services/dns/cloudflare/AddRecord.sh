@@ -56,7 +56,6 @@ fi
 
 extract_config_value_script="${HOME}/utilities/config/ExtractConfigValue.sh"
 get_zone_id_script="${HOME}/services/dns/GetZoneID.sh"
-add_record_script="${HOME}/services/dns/${DNS_CHOICE}/${orchestration_tool}/add_record.sh"
 
 # Input validation
 if [ -z "${1}" ] || [ -z "${2}" ]
@@ -109,6 +108,8 @@ if [ ! -d "${HOME}/services/dns/${DNS_CHOICE}/${orchestration_tool}" ]
 then
 	orchestration_tool="api"
 fi
+
+add_record_script="${HOME}/services/dns/${DNS_CHOICE}/${orchestration_tool}/add_record.sh"
 
 # Assemble JSON payload for Cloudflare DNS A-record creation
 json_payload="$(${CAT} <<EOF
