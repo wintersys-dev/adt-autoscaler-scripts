@@ -54,7 +54,6 @@ else
 fi
 
 extract_config_value_script="${HOME}/utilities/config/ExtractConfigValue.sh"
-delete_record_script="${HOME}/services/dns/${DNS_CHOICE}/DeleteRecord.sh"
 
 if [ -z "${1}" ] || [ -z "${2}" ]
 then
@@ -76,6 +75,7 @@ then
 	exit 1
 fi
 
+delete_record_script="${HOME}/services/dns/${DNS_CHOICE}/DeleteRecord.sh"
 script_path="${delete_record_script}"
 
 if [ ! -f "${script_path}" ]
