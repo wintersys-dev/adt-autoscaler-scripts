@@ -48,7 +48,6 @@ then
 fi
 
 extract_config_value_script="${HOME}/utilities/config/ExtractConfigValue.sh"
-get_ip_addresses_script="${HOME}/services/dns/${DNS_CHOICE}/GetIPAddresses.sh"
 
 set -e
 
@@ -80,6 +79,7 @@ then
 	exit 1
 fi
 
+get_ip_addresses_script="${HOME}/services/dns/${DNS_CHOICE}/GetIPAddresses.sh"
 script_path="${get_ip_addresses_script}"
 
 if [ ! -f "${script_path}" ]
