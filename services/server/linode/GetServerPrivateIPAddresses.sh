@@ -55,7 +55,6 @@ else
 fi
 
 list_server_i_ds_script="${HOME}/services/server/linode/ListServerIDs.sh"
-get_instance_ips_script="${HOME}/services/server/linode/${orchestration_tool}/get_instance_ips.sh"
 
 if [ -z "${HOME}" ] || [ ! -d "${HOME}" ]
 then
@@ -85,6 +84,9 @@ then
 	"${ECHO}" "Error: ORCHESTRATION_TOOL not found in ${software_file}" >&2
 	exit 1
 fi
+
+get_instance_ips_script="${HOME}/services/server/linode/${orchestration_tool}/get_instance_ips.sh"
+
 
 list_ids_script="${list_server_i_ds_script}"
 get_ips_script="${get_instance_ips_script}"
