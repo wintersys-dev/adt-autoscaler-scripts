@@ -58,7 +58,6 @@ else
 fi
 
 extract_config_value_script="${HOME}/utilities/config/ExtractConfigValue.sh"
-push_to_repository_script="${HOME}/services/git/${repository_provider}/PushToRepository.sh"
 
 set +e
 source_directory="${1}"
@@ -82,6 +81,8 @@ then
 	"${ECHO}" "Error: Source directory not found at ${source_directory}." >&2
 	exit 1
 fi
+
+push_to_repository_script="${HOME}/services/git/${repository_provider}/PushToRepository.sh"
 
 # Verify provider sub-driver script exists and is executable before delegating
 provider_script="${push_to_repository_script}"
