@@ -61,7 +61,6 @@ extract_config_value_script="${HOME}/utilities/config/ExtractConfigValue.sh"
 get_operating_system_version_script="${HOME}/services/server/GetOperatingSystemVersion.sh"
 initialise_cloud_init_script="${HOME}/autoscaler/InitialiseCloudInit.sh"
 configure_native_firewall_script="${HOME}/services/security/firewall/ConfigureNativeFirewall.sh"
-provision_server_script="${HOME}/services/server/${CLOUDHOST}/ProvisionServer.sh"
 
 if [ -z "${HOME}" ] || [ ! -d "${HOME}" ]
 then
@@ -102,6 +101,9 @@ then
 	"${ECHO}" "Error: Required configuration values (CLOUDHOST or REGION) are missing." >&2
 	exit 1
 fi
+
+provision_server_script="${HOME}/services/server/${CLOUDHOST}/ProvisionServer.sh"
+
 
 "${cloud_init_script}"
 
