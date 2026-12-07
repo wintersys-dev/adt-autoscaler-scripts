@@ -54,7 +54,6 @@ else
 fi
 
 extract_config_value_script="${HOME}/utilities/config/ExtractConfigValue.sh"
-get_server_name_script="${HOME}/services/server/${CLOUDHOST}/GetServerName.sh"
 
 if [ -z "${HOME}" ] || [ ! -d "${HOME}" ]
 then
@@ -77,6 +76,7 @@ then
 	exit 1
 fi
 
+
 extract_script="${extract_config_value_script}"
 if [ ! -x "${extract_script}" ]
 then
@@ -93,6 +93,8 @@ then
 	"${ECHO}" "Error: Failed to retrieve CLOUDHOST configuration value." >&2
 	exit 1
 fi
+
+get_server_name_script="${HOME}/services/server/${CLOUDHOST}/GetServerName.sh"
 
 script_path="${get_server_name_script}"
 
