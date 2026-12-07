@@ -54,7 +54,6 @@ else
 fi
 
 extract_config_value_script="${HOME}/utilities/config/ExtractConfigValue.sh"
-get_server_private_ip_addresses_script="${HOME}/services/server/${CLOUDHOST}/GetServerPrivateIPAddresses.sh"
 
 if [ -z "${HOME}" ] || [ ! -d "${HOME}" ]
 then
@@ -88,6 +87,7 @@ then
 	exit 1
 fi
 
+get_server_private_ip_addresses_script="${HOME}/services/server/${CLOUDHOST}/GetServerPrivateIPAddresses.sh"
 script_path="${get_server_private_ip_addresses_script}"
 
 if [ ! -f "${script_path}" ]
