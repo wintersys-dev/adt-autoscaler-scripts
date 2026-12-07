@@ -54,7 +54,6 @@ else
 fi
 
 extract_config_value_script="${HOME}/utilities/config/ExtractConfigValue.sh"
-is_instance_running_script="${HOME}/services/server/${CLOUDHOST}/IsInstanceRunning.sh"
 
 if [ -z "${HOME}" ] || [ ! -d "${HOME}" ]
 then
@@ -87,6 +86,8 @@ then
 	"${ECHO}" "Error: Failed to retrieve CLOUDHOST configuration value." >&2
 	exit 1
 fi
+
+is_instance_running_script="${HOME}/services/server/${CLOUDHOST}/IsInstanceRunning.sh"
 
 script_path="${is_instance_running_script}"
 
