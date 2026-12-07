@@ -57,9 +57,19 @@ else
 	exit 1
 fi
 
+extract_build_style_values_script="${HOME}/utilities/config/ExtractBuildStyleValues.sh"
+
+# Resolve configured email utility sub-driver
+email_util="$("${extract_build_style_values_script}" "EMAILUTIL" | ${AWK} -F':' '{print $NF}')"
+
+if [ -z "${email_util}" ]
+then
+	"${ECHO}" "Error: Unable to determine configured EMAILUTIL value." >&2
+	exit 1
+fi
+
 check_config_value_script="${HOME}/utilities/config/CheckConfigValue.sh"
 get_public_ip_script="${HOME}/utilities/processing/GetPublicIP.sh"
-extract_build_style_values_script="${HOME}/utilities/config/ExtractBuildStyleValues.sh"
 send_email_script="${HOME}/services/email/${email_util}/SendEmail.sh"
 
 # Verify HOME is set and points to the ADT webserver directory
@@ -110,15 +120,6 @@ if [ "${level}" = "ERROR" ] || [ "${level}" = "INFO" ] || [ "${level}" = "MANDAT
 then
 	ip_address="$("${get_public_ip_script}")"
 	message="MESSAGE RELATED TO MACHINE WITH IP ADDRESS: ${ip_address}: ${message}"
-fi
-
-# Resolve configured email utility sub-driver
-email_util="$("${extract_build_style_values_script}" "EMAILUTIL" | ${AWK} -F':' '{print $NF}')"
-
-if [ -z "${email_util}" ]
-then
-	"${ECHO}" "Error: Unable to determine configured EMAILUTIL value." >&2
-	exit 1
 fi
 
 # Verify email provider sub-driver script exists and is executable before delegating
