@@ -46,8 +46,8 @@ then
 	BUILD_IDENTIFIER="$("${extract_config_value_script}" 'BUILDIDENTIFIER')"
 	REGION="$("${extract_config_value_script}" 'REGION')"
 
-	noprovisioned="$("${get_server_public_ip_addresses_script}" "ws-${REGION}-${BUILD_IDENTIFIER}" ${CLOUDHOST} | ${TR} '\n' ' ' | "${WC}" -w)"
-	noactive="$("${get_dnsi_ps_script}" | ${WC} -w)"
+	no_provisioned="$("${get_server_public_ip_addresses_script}" "ws-${REGION}-${BUILD_IDENTIFIER}" ${CLOUDHOST} | ${TR} '\n' ' ' | "${WC}" -w)"
+	no_active="$("${get_dnsi_ps_script}" | ${WC} -w)"
 
 	if [ "${no_active}" = "" ]
 	then
@@ -61,5 +61,5 @@ then
 
 	"${ECHO}" "###############################$(${DATE})##################################################################" >> ${HOME}/logs/monitoring/WebserverHistory.log
 	"${ECHO}" "The number of webserver IP addresses registered with the DNS system at this time is ${no_active} online machines" >> ${HOME}/logs/monitoring/WebserverHistory.log
-	"${ECHO}" "The number of webserver machines that have been provisioned at this time is: ${noprovisioned} allocated machines" >> ${HOME}/logs/monitoring/WebserverHistory.log
+	"${ECHO}" "The number of webserver machines that have been provisioned at this time is: ${no_provisioned} allocated machines" >> ${HOME}/logs/monitoring/WebserverHistory.log
 fi
