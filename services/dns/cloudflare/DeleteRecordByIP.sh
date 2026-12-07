@@ -57,8 +57,6 @@ fi
 
 extract_config_value_script="${HOME}/utilities/config/ExtractConfigValue.sh"
 get_zone_id_script="${HOME}/services/dns/cloudflare/GetZoneID.sh"
-get_record_id_script="${HOME}/services/dns/${DNS_CHOICE}/${orchestration_tool}/get_record_id.sh"
-delete_record_script="${HOME}/services/dns/${DNS_CHOICE}/${orchestration_tool}/delete_record.sh"
 
 if [ -z "${1}" ] || [ -z "${2}" ]
 then
@@ -99,6 +97,9 @@ if [ ! -d "${HOME}/services/dns/${DNS_CHOICE}/${orchestration_tool}" ]
 then
 	orchestration_tool="api"
 fi
+
+get_record_id_script="${HOME}/services/dns/${DNS_CHOICE}/${orchestration_tool}/get_record_id.sh"
+delete_record_script="${HOME}/services/dns/${DNS_CHOICE}/${orchestration_tool}/delete_record.sh"
 
 zone_name="$(${ECHO} "${website_url}" | ${CUT} -d'.' -f2-)"
 zone_id="$("${get_zone_id_script}" "${zone_name}")"
