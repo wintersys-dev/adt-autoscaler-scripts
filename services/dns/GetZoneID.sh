@@ -52,7 +52,6 @@ else
 fi
 
 extract_config_value_script="${HOME}/utilities/config/ExtractConfigValue.sh"
-get_zone_id_script="${HOME}/services/dns/${DNS_CHOICE}/GetZoneID.sh"
 
 if [ -z "${1}" ]
 then
@@ -73,6 +72,7 @@ then
 	exit 1
 fi
 
+get_zone_id_script="${HOME}/services/dns/${DNS_CHOICE}/GetZoneID.sh"
 script_path="${get_zone_id_script}"
 
 if [ ! -f "${script_path}" ]
