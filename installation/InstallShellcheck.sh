@@ -1,8 +1,8 @@
 #!/bin/sh
 #: Name:        InstallShellcheck.sh
-#: Purpose:     This script will install nala
+#: Purpose:     This script will install shellcheck
 #: Author:      Peter Winter
-#: Date:        16/12/2026
+#: Date:        08/12/2026
 #: Version:     1.0
 #:
 #: Usage:       InstallShellcheck.sh [options]
@@ -21,6 +21,7 @@
 # You should have received a copy of the GNU General Public License
 # along with The Agile Deployment Toolkit.  If not, see <http://gnu.org>.
 ############################################################################
+set -e
 
 HOME="$(cat /home/homedir.dat)"
 [ -r "${HOME}/utilities/config/Environment.sh" ] && . "${HOME}/utilities/config/Environment.sh"
@@ -38,6 +39,7 @@ install_shellcheck_script="${HOME}/runtime/installedsoftware/InstallShellcheck.s
 nala_wrapper_script="${HOME}/installation/nala_wrapper.sh"
 aptitude_wrapper_script="${HOME}/installation/aptitude_wrapper.sh"
 
+buildos=""
 if [ "${1}" != "" ]
 then
 	buildos="${1}"
@@ -53,19 +55,19 @@ fi
 manager=""
 options=""
 tail_options=""
-if [ "$("${extract_build_style_values_script}" "PACKAGEMANAGER" | ${AWK} -F':' '{print $NF}')" = "apt" ]
+if [ "$("${extract_build_style_values_script}" "PACKAGEMANAGER" | "${AWK}" -F':' '{print $NF}')" = "apt" ]
 then
 	manager="${APT}"
 	options="-o DPkg::Lock::Timeout=-1 -o Dpkg::Use-Pty=0 -qq -y"
-elif [ "$("${extract_build_style_values_script}" "PACKAGEMANAGER" | ${AWK} -F':' '{print $NF}')" = "apt-get" ]
+elif [ "$("${extract_build_style_values_script}" "PACKAGEMANAGER" | "${AWK}" -F':' '{print $NF}')" = "apt-get" ]
 then
 	manager="${APT_GET}"
 	options="-o DPkg::Lock::Timeout=-1 -o Dpkg::Use-Pty=0 -qq -y"
-elif [ "$("${extract_build_style_values_script}" "PACKAGEMANAGER" | ${AWK} -F':' '{print $NF}')" = "nala" ]
+elif [ "$("${extract_build_style_values_script}" "PACKAGEMANAGER" | "${AWK}" -F':' '{print $NF}')" = "nala" ]
 then
 	manager="${nala_wrapper_script}"
 	tail_options="-y"
-elif [ "$("${extract_build_style_values_script}" "PACKAGEMANAGER" | ${AWK} -F':' '{print $NF}')" = "aptitude" ]
+elif [ "$("${extract_build_style_values_script}" "PACKAGEMANAGER" | "${AWK}" -F':' '{print $NF}')" = "aptitude" ]
 then
 	manager="${aptitude_wrapper_script}"
 	options="-y -o Dpkg::Options::='--force-confdef' -o Dpkg::Options::='--force-confold'"
@@ -75,18 +77,13 @@ export DEBIAN_FRONTEND=noninteractive
 install_command="${manager} ${options} install "
 
 count="0"
-while [ ! -f /usr/bin/shellcheck ] && [ "${count}" -lt "5" ]
+while [ ! -x /usr/bin/shellcheck ] && [ "${count}" -lt "5" ]
 do
 	if [ "${manager}" != "" ]
 	then
-		if [ "${BUILDOS}" = "ubuntu" ]
+		if [ "${BUILDOS}" = "ubuntu" ] || [ "${BUILDOS}" = "debian" ]
 		then
-			eval ${install_command} shellcheck
-		fi
-
-		if [ "${BUILDOS}" = "debian" ]
-		then
-			eval ${install_command} shellcheck
+			eval ${install_command} shellcheck ${tail_options}
 		fi
 	fi
 	count="$((count + 1))"
@@ -98,3 +95,4 @@ then
 else
 	"${TOUCH}" "${install_shellcheck_script}"
 fi
+
