@@ -20,7 +20,22 @@
 # You should have received a copy of the GNU General Public License
 # along with The Agile Deployment Toolkit.  If not, see <http://gnu.org>.
 ############################################################################
-set -e
+# ------------------------------------------------------------------------------
+# Global Execution Mode Overrides (Fail-Fast & Debug Tracing)
+# ------------------------------------------------------------------------------
+# 1. Fail-Fast Override: disables `set -e` when a user needs to bypass a non-fatal hurdle
+if [ -f "${HOME}/runtime/DISABLE_FAIL_FAST" ] 
+then
+	set +e
+else
+	set -e
+fi
+
+# 2. Debug Trace Override: enables `set -x` across all scripts without editing files
+if [ -f "${HOME}/runtime/ENABLE_DEBUG_TRACET" ] 
+then
+	set -x
+fi
 
 export PATH="/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
 
