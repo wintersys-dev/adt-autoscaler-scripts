@@ -48,9 +48,29 @@ else
 	BUILDOS="${buildos}"
 fi
 
+manager=""
+options=""
+tail_options=""
+if [ "$("${extract_build_style_values_script}" "PACKAGEMANAGER" | ${AWK} -F':' '{print $NF}')" = "apt" ]
+then
+	manager="${APT}"
+	options="-o DPkg::Lock::Timeout=-1 -o Dpkg::Use-Pty=0 -qq -y"
+elif [ "$("${extract_build_style_values_script}" "PACKAGEMANAGER" | ${AWK} -F':' '{print $NF}')" = "apt-get" ]
+then
+	manager="${APT_GET}"
+	options="-o DPkg::Lock::Timeout=-1 -o Dpkg::Use-Pty=0 -qq -y"
+elif [ "$("${extract_build_style_values_script}" "PACKAGEMANAGER" | ${AWK} -F':' '{print $NF}')" = "nala" ]
+then
+	manager="${nala_wrapper_script}"
+	tail_options="-y"
+elif [ "$("${extract_build_style_values_script}" "PACKAGEMANAGER" | ${AWK} -F':' '{print $NF}')" = "aptitude" ]
+then
+	manager="${aptitude_wrapper_script}"
+	options="-y -o Dpkg::Options::='--force-confdef' -o Dpkg::Options::='--force-confold'"
+fi
 
-
-
+export DEBIAN_FRONTEND=noninteractive
+install_command="${manager} ${options} install "
 
 count="0"
 while [ ! -f /usr/bin/shellcheck ] && [ "${count}" -lt "5" ]
