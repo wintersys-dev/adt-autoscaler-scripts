@@ -35,6 +35,8 @@ extract_config_value_script="${HOME}/utilities/config/ExtractConfigValue.sh"
 extract_build_style_values_script="${HOME}/utilities/config/ExtractBuildStyleValues.sh"
 send_email_script="${HOME}/services/email/SendEmail.sh"
 install_shellcheck_script="${HOME}/runtime/installedsoftware/InstallShellcheck.sh"
+nala_wrapper_script="${HOME}/installation/nala_wrapper.sh"
+aptitude_wrapper_script="${HOME}/installation/aptitude_wrapper.sh"
 
 if [ "${1}" != "" ]
 then
