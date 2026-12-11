@@ -195,34 +195,15 @@ RESPONSE_BODY="$(printf '%s\n' "${RESPONSE}" | "${SED}" '/HTTP_STATUS:/d')"
 
 case "${HTTP_CODE}" in
 	200|201)
-		printf '%s\n' "${RESPONSE_BODY}"
-		;;
-	400)
-		"${ECHO}" "Error 400: Bad Request. Check your payload syntax." >&2
-		"${ECHO}" "API Response: ${RESPONSE_BODY}" >&2
-		exit 1
-		;;
-	401)
-		"${ECHO}" "Error 401: Unauthorized. Check your TOKEN." >&2
-		exit 1
-		;;
-	403)
-		"${ECHO}" "Error 403: Forbidden. Missing permissions." >&2
-		exit 1
-		;;
-	429)
-		"${ECHO}" "Error 429: Rate Limit Exceeded." >&2
-		exit 1
-		;;
-	5*)
-		"${ECHO}" "Error ${HTTP_CODE}: Linode Server Error." >&2
-		exit 1
+		"${PRINTF}" '%s\n' "${RESPONSE_BODY}"
 		;;
 	*)
-		"${ECHO}" "Error ${HTTP_CODE}: Unexpected response." >&2
-		"${ECHO}" "API Response: ${RESPONSE_BODY}" >&2
+		error_reason="$("${PRINTF}" '%s\n' "${RESPONSE_BODY}" | "${JQ}" -r '[.errors[]? | if .field then "\(.field): \(.reason)" else .reason end] | join("; ")' 2>/dev/null || true)"
+		[ -z "${error_reason}" ] && error_reason="${RESPONSE_BODY}"
+		"${PRINTF}" 'Error %s: %s\n' "${HTTP_CODE}" "${error_reason:-Linode API request failed}" >&2
 		exit 1
 		;;
 esac
+
 
 exit 0
