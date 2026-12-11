@@ -105,43 +105,19 @@ set +e
 RESPONSE="$(printf 'Authorization: Bearer %s\n' "${TOKEN}" | "${CURL}" -H @- -s --connect-timeout 15 --max-time 60 -H "X-Filter: ${x_filter_header}" "https://api.linode.com/v4/vpcs" -w "\nHTTP_STATUS:%{http_code}")"
 set -e
 
-HTTP_CODE="$(printf '%s\n' "${RESPONSE}" | "${GREP}" "HTTP_STATUS:" | "${CUT}" -d':' -f2)"
-RESPONSE_BODY="$(printf '%s\n' "${RESPONSE}" | "${SED}" '/HTTP_STATUS:/d')"
+HTTP_CODE="$("${PRINTF}" '%s\n' "${RESPONSE}" | "${GREP}" "HTTP_STATUS:" | "${CUT}" -d':' -f2)"
+RESPONSE_BODY="$("${PRINTF}" '%s\n' "${RESPONSE}" | "${SED}" '/HTTP_STATUS:/d')"
 
 case "${HTTP_CODE}" in
 	200)
-		printf '%s\n' "${RESPONSE_BODY}" | "${JQ}" '.data // []'
+		"${PRINTF}" '%s\n' "${RESPONSE_BODY}" | "${JQ}" '.data // []'
 		exit 0
 		;;
-	400)
-		"${ECHO}" "Error 400: Bad Request. Check syntax or filter parameter mapping." >&2
-		"${ECHO}" "API Detail: ${RESPONSE_BODY}" >&2
-		exit 1
-		;;
-	401)
-		"${ECHO}" "Error 401: Unauthorized. Your authentication TOKEN is invalid or has expired." >&2
-		exit 1
-		;;
-	403)
-		"${ECHO}" "Error 403: Forbidden. Token lacks permissions to list regional VPC topologies." >&2
-		exit 1
-		;;
-	404)
-		"${ECHO}" "Error 404: Not Found. The requested API endpoint could not be found." >&2
-		"${ECHO}" "API Detail: ${RESPONSE_BODY}" >&2
-		exit 1
-		;;
-	429)
-		"${ECHO}" "Error 429: Rate Limit Exceeded. Back off request frequency." >&2
-		exit 1
-		;;
-	5*)
-		"${ECHO}" "Error ${HTTP_CODE}: Linode Gateway or Remote Server Exception." >&2
-		exit 1
-		;;
 	*)
-		"${ECHO}" "Error ${HTTP_CODE}: Remote endpoint refused connection or threw an unexpected code." >&2
-		"${ECHO}" "API Detail: ${RESPONSE_BODY}" >&2
+		error_reason="$("${PRINTF}" '%s\n' "${RESPONSE_BODY}" | "${JQ}" -r '[.errors[]? | if .field then "\(.field): \(.reason)" else .reason end] | join("; ")' 2>/dev/null || true)"
+		[ -z "${error_reason}" ] && error_reason="${RESPONSE_BODY}"
+		"${PRINTF}" 'Error %s: %s\n' "${HTTP_CODE}" "${error_reason:-Linode regional VPC topologies lookup failed}" >&2
 		exit 1
 		;;
 esac
+
