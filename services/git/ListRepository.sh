@@ -77,24 +77,21 @@ fi
 
 list_repository_script="${HOME}/services/git/${repository_provider}/ListRepository.sh"
 
-# Verify provider sub-driver script exists and is executable before delegating
-provider_script="${list_repository_script}"
-
-if [ ! -f "${provider_script}" ]
+if [ ! -f "${list_repository_script}" ]
 then
-	"${ECHO}" "Error: Git provider script not found at ${provider_script}" >&2
+	"${ECHO}" "Error: Git provider script not found at ${list_repository_script}" >&2
 	exit 1
 fi
 
-if [ ! -x "${provider_script}" ]
+if [ ! -x "${list_repository_script}" ]
 then
-	"${ECHO}" "Error: Git provider script at ${provider_script} is not executable." >&2
+	"${ECHO}" "Error: Git provider script at ${list_repository_script} is not executable." >&2
 	exit 1
 fi
 
 # Delegate remote repository check to the provider-specific sub-driver
 set +e
-"${provider_script}" "${repository_name}" "${repository_ownername}"
+"${list_repository_script}" "${repository_name}" "${repository_ownername}"
 exit_code="$?"
 set -e
 
