@@ -73,7 +73,6 @@ fi
 
 ip_to_delete="${1}"
 
-config_multi_extractor="${extract_config_values_script}"
 style_extractor="${extract_build_style_values_script}"
 
 set +e
@@ -162,7 +161,7 @@ then
 fi
 
 set +e
-label="$("${config_multi_extractor}" "DATABASEDBaaSINSTALLATIONTYPE" "stripped" | ${AWK} '{print $7}')"
+label="$("${extract_config_values_script}" "DATABASEDBaaSINSTALLATIONTYPE" "stripped" | ${AWK} '{print $7}')"
 set -e
 
 if [ -z "${label}" ]
