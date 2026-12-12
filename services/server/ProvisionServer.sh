@@ -102,7 +102,7 @@ fi
 provision_server_script="${HOME}/services/server/${CLOUDHOST}/ProvisionServer.sh"
 
 
-"${cloud_init_script}"
+"${initialise_cloud_init_script}}"
 
 yaml_template="${HOME}/runtime/cloud-init/webserver.yaml"
 if [ ! -r "${yaml_template}" ]
