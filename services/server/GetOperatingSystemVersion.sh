@@ -62,7 +62,6 @@ then
 	exit 1
 fi
 
-extract_script="${extract_config_value_script}"
 if [ ! -f "${extract_config_value_script}" ] || [ ! -x "${extract_config_value_script}" ]
 then
 	"${ECHO}" "Error: Configuration utility missing or not executable at ${extract_config_value_script}" >&2
