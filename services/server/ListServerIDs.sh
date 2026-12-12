@@ -54,8 +54,7 @@ else
 fi
 
 extract_config_value_script="${HOME}/utilities/config/ExtractConfigValue.sh"
-list_server_i_ds_script="${HOME}/services/server/${CLOUDHOST}/ListServerIDs.sh"
-list_server_i_ds_script_2="${CLOUDHOST}/ListServerIDs.sh"
+list_server_ids_script="${HOME}/services/server/${CLOUDHOST}/ListServerIDs.sh"
 
 if [ -z "${HOME}" ] || [ ! -d "${HOME}" ]
 then
@@ -89,28 +88,26 @@ then
 	exit 1
 fi
 
-script_path="${list_server_i_ds_script}"
-
-if [ ! -f "${script_path}" ]
+if [ ! -f "${list_server_ids_script}" ]
 then
-	"${ECHO}" "Error: Script not found at ${script_path}" >&2
+	"${ECHO}" "Error: Script not found at ${list_server_ids_script}" >&2
 	exit 1
 fi
 
-if [ ! -x "${script_path}" ]
+if [ ! -x "${list_server_ids_script}" ]
 then
-	"${ECHO}" "Error: Script at ${script_path} is not executable." >&2
+	"${ECHO}" "Error: Script at ${list_server_ids_script} is not executable." >&2
 	exit 1
 fi
 
 set +e
-result="$("${script_path}" "${server_type}" 2>/dev/null)"
+result="$("${list_server_ids_script}" "${server_type}" 2>/dev/null)"
 exit_code="$?"
 set -e
 
 if [ "${exit_code}" -ne 0 ]
 then
-	"${ECHO}" "Error: "${list_server_i_ds_script_2}" failed with exit code ${exit_code}." >&2
+	"${ECHO}" "Error: "${list_server_ids_script}" failed with exit code ${exit_code}." >&2
 	exit "${exit_code}"
 fi
 
