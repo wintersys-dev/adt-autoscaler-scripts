@@ -78,7 +78,6 @@ then
 	file_to_list=""
 fi
 
-cache_script="${datastore_cache_script}"
 cache_key="${file_to_list:-root}"
 
 # Serve fresh cached listing immediately if available
@@ -90,7 +89,6 @@ then
 	fi
 fi
 
-resolver_script="${resolve_bucket_name_script}"
 if [ ! -f "${resolve_bucket_name_script}" ] || [ ! -x "${resolve_bucket_name_script}" ]
 then
 	"${ECHO}" "Error: Bucket resolver script missing or not executable at ${resolve_bucket_name_script}" >&2
@@ -98,8 +96,6 @@ then
 fi
 
 active_bucket="$("${resolve_bucket_name_script}" "${bucket_type}" "${additional_specifier}")"
-execution_driver="${perform_list_from_datastore_script}"
-
 tmp_list="${HOME}/runtime/logs/datastore/.list_tmp.$$"
 trap '/bin/rm -f "${tmp_list}"' EXIT INT TERM
 
