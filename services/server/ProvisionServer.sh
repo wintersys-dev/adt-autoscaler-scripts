@@ -78,7 +78,6 @@ fi
 server_size="${1}"
 server_name="${2}"
 
-extract_script="${extract_config_value_script}"
 os_version_script="${get_operating_system_version_script}"
 cloud_init_script="${initialise_cloud_init_script}"
 
@@ -89,10 +88,10 @@ then
 fi
 
 set +e
-CLOUDHOST="$("${extract_script}" 'CLOUDHOST')"
-REGION="$("${extract_script}" 'REGION')"
-ACTIVE_FIREWALLS="$("${extract_script}" 'ACTIVEFIREWALLS')"
-BUILD_FROM_SNAPSHOT="$("${extract_script}" 'BUILDFROMSNAPSHOT')"
+CLOUDHOST="$("${extract_config_value_script}" 'CLOUDHOST')"
+REGION="$("${extract_config_value_script}" 'REGION')"
+ACTIVE_FIREWALLS="$("${extract_config_value_script}" 'ACTIVEFIREWALLS')"
+BUILD_FROM_SNAPSHOT="$("${extract_config_value_script}" 'BUILDFROMSNAPSHOT')"
 OS_CHOICE="$("${os_version_script}" 2>/dev/null | ${SED} "s/'//g")"
 set -e
 
