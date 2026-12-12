@@ -73,20 +73,19 @@ fi
 
 ip_to_delete="${1}"
 
-config_extractor="${extract_config_value_script}"
 config_multi_extractor="${extract_config_values_script}"
 style_extractor="${extract_build_style_values_script}"
 
 set +e
-TOKEN="$("${config_extractor}" 'TOKEN')"
-BUILD_IDENTIFIER="$("${config_extractor}" 'BUILDIDENTIFIER')"
-REGION="$("${config_extractor}" 'REGION')"
-MULTI_REGION="$("${config_extractor}" 'MULTIREGION')"
-PRIMARY_REGION="$("${config_extractor}" 'PRIMARYREGION')"
-VPC_IP_RANGE="$("${config_extractor}" 'VPCIPRANGE')"
-DATABASE_DBAAS_INSTALLATION_TYPE="$("${config_extractor}" 'DATABASEDBaaSINSTALLATIONTYPE')"
+TOKEN="$("${extract_config_value_script}" 'TOKEN')"
+BUILD_IDENTIFIER="$("${extract_config_value_script}" 'BUILDIDENTIFIER')"
+REGION="$("${extract_config_value_script}" 'REGION')"
+MULTI_REGION="$("${extract_config_value_script}" 'MULTIREGION')"
+PRIMARY_REGION="$("${extract_config_value_script}" 'PRIMARYREGION')"
+VPC_IP_RANGE="$("${extract_config_value_script}" 'VPCIPRANGE')"
+DATABASE_DBAAS_INSTALLATION_TYPE="$("${extract_config_value_script}" 'DATABASEDBaaSINSTALLATIONTYPE')"
 
-[ -z "${DATABASE_DBAAS_INSTALLATION_TYPE}" ] && DATABASE_DBAAS_INSTALLATION_TYPE="$("${config_extractor}" 'DATABASE_DBAAS_INSTALLATION_TYPE')"
+[ -z "${DATABASE_DBAAS_INSTALLATION_TYPE}" ] && DATABASE_DBAAS_INSTALLATION_TYPE="$("${extract_config_value_script}" 'DATABASE_DBAAS_INSTALLATION_TYPE')"
 set -e
 
 if [ -z "${TOKEN}" ] || [ -z "${BUILD_IDENTIFIER}" ] || [ -z "${REGION}" ] || [ -z "${CLOUDHOST}" ] || [ -z "${VPC_IP_RANGE}" ]
