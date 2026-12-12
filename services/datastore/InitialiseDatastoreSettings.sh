@@ -106,7 +106,7 @@ do
 		exit 1
 	fi
 
-	if ! "${perform_script}" "${access_key}" "${secret_key}" "${location}" "${host_base}" "${count}" "${multi_region_rclone}"
+	if ! "${perform_initialise_datastore_settings_script}" "${access_key}" "${secret_key}" "${location}" "${host_base}" "${count}" "${multi_region_rclone}"
 	then
 		"${ECHO}" "Error: PerformInitialiseDatastoreSettings.sh failed for datastore endpoint ${count}." >&2
 		exit 1
