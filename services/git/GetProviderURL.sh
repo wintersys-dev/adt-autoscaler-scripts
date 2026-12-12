@@ -56,18 +56,15 @@ repository_provider="$("${extract_config_value_script}" 'APPLICATIONREPOSITORYPR
 
 get_provider_url_script="${HOME}/services/git/${repository_provider}/GetProviderURL.sh"
 
-# Verify provider sub-driver script exists and is executable before delegating
-provider_script="${get_provider_url_script}"
-
-if [ ! -f "${provider_script}" ]
+if [ ! -f "${get_provider_url_script}" ]
 then
-	"${ECHO}" "Error: Git provider script not found at ${provider_script}" >&2
+	"${ECHO}" "Error: Git provider script not found at ${get_provider_url_script}" >&2
 	exit 1
 fi
 
-if [ ! -x "${provider_script}" ]
+if [ ! -x "${get_provider_url_script}" ]
 then
-	"${ECHO}" "Error: Git provider script at ${provider_script} is not executable." >&2
+	"${ECHO}" "Error: Git provider script at ${get_provider_url_script} is not executable." >&2
 	exit 1
 fi
 
@@ -75,7 +72,7 @@ fi
 
 # Delegate clone operation to the provider-specific sub-driver
 set +e
-"${provider_script}"
+"${get_provider_url_script}"
 exit_code="$?"
 set -e
 
