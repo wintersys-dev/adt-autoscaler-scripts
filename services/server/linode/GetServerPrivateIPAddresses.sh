@@ -54,7 +54,7 @@ else
 	exit 1
 fi
 
-list_server_i_ds_script="${HOME}/services/server/linode/ListServerIDs.sh"
+list_server_ids_script="${HOME}/services/server/linode/ListServerIDs.sh"
 
 if [ -z "${HOME}" ] || [ ! -d "${HOME}" ]
 then
@@ -88,10 +88,7 @@ fi
 get_instance_ips_script="${HOME}/services/server/linode/${orchestration_tool}/get_instance_ips.sh"
 
 
-list_ids_script="${list_server_i_ds_script}"
-get_ips_script="${get_instance_ips_script}"
-
-if [ ! -x "${list_ids_script}" ] || [ ! -x "${get_ips_script}" ]
+if [ ! -x "${list_server_ids_script}" ] || [ ! -x "${get_instance_ips_script}" ]
 then
 	"${ECHO}" "Error: Required Linode helper scripts missing or not executable under ${HOME}/services/server/linode/." >&2
 	exit 1
@@ -104,7 +101,7 @@ then
 fi
 
 set +e
-server_ids="$("${list_ids_script}" "${server_type}")"
+server_ids="$("${list_server_ids_script}" "${server_type}")"
 ids_status="$?"
 set -e
 
@@ -122,7 +119,7 @@ fi
 for id in ${server_ids}
 do
 	set +e
-	response="$("${get_ips_script}" "${id}")"
+	response="$("${get_instance_ips_script}" "${id}")"
 	ip_status="$?"
 	set -e
 
