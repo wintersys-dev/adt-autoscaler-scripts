@@ -94,9 +94,9 @@ fi
 
 get_server_public_ip_address_by_private_ip_address_script="${HOME}/services/server/${CLOUDHOST}/GetServerPublicIPAddressByPrivateIPAddress.sh"
 
-if [ ! -f "${get_server_public_ip_address_by_private_ip_address_script}"" ]
+if [ ! -f "${get_server_public_ip_address_by_private_ip_address_script}" ]
 then
-	"${ECHO}" "Error: Script not found at ${get_server_public_ip_address_by_private_ip_address_script}"" >&2
+	"${ECHO}" "Error: Script not found at ${get_server_public_ip_address_by_private_ip_address_script}" >&2
 	exit 1
 fi
 
