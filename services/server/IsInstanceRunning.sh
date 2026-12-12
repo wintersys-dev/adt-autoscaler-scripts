@@ -87,20 +87,18 @@ then
 	exit 1
 fi
 
-is_instance_running_script="${HOME}/services/server/${CLOUDHOST}/IsInstanceRunning.sh"
-
 script_path="${is_instance_running_script}"
 
-if [ ! -f "${script_path}" ]
+if [ ! -f "${is_instance_running_script}" ]
 then
-	"${ECHO}" "Error: Script not found at ${script_path}" >&2
+	"${ECHO}" "Error: Script not found at ${is_instance_running_script}" >&2
 	exit 1
 fi
 
-if [ ! -x "${script_path}" ]
+if [ ! -x "${is_instance_running_script}" ]
 then
-	"${ECHO}" "Error: Script at ${script_path} is not executable." >&2
+	"${ECHO}" "Error: Script at ${is_instance_running_script} is not executable." >&2
 	exit 1
 fi
 
-exec "${script_path}" "${server_type}"
+exec "${is_instance_running_script}" "${server_type}"
