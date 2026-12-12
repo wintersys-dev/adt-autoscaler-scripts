@@ -83,10 +83,9 @@ then
 	exit 1
 fi
 
-perform_script="${perform_initialise_datastore_settings_script}"
-if [ ! -x "${perform_script}" ]
+if [ ! -x "${perform_initialise_datastore_settings_script}" ]
 then
-	"${ECHO}" "Error: Datastore initialisation driver missing or not executable at ${perform_script}" >&2
+	"${ECHO}" "Error: Datastore initialisation driver missing or not executable at ${perform_initialise_datastore_settings_script}" >&2
 	exit 1
 fi
 
