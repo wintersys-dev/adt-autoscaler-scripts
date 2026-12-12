@@ -87,15 +87,14 @@ cleanup()
 trap cleanup EXIT INT TERM HUP QUIT
 
 # Verify and execute the autoscaling event processor
-scaling_script="${process_scaling_events_script}"
-if [ ! -x "${scaling_script}" ]
+if [ ! -x "${process_scaling_events_script}" ]
 then
-	"${ECHO}" "Error: Autoscaling processor script missing or not executable at ${scaling_script}" >&2
+	"${ECHO}" "Error: Autoscaling processor script missing or not executable at ${process_scaling_events_script}" >&2
 	exit 1
 fi
 
 set +e
-"${scaling_script}"
+"${process_scaling_events_script}"
 scaling_exit_code="$?"
 set -e
 
