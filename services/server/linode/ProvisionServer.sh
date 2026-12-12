@@ -118,16 +118,15 @@ then
 	image="${snapshot_id}"
 fi
 
-extract_script="${extract_config_value_script}"
-if [ ! -x "${extract_script}" ]
+if [ ! -x "${extract_config_value_script}" ]
 then
-	"${ECHO}" "Error: ExtractConfigValue.sh missing or not executable at ${extract_script}" >&2
+	"${ECHO}" "Error: ExtractConfigValue.sh missing or not executable at ${extract_config_value_script}" >&2
 	exit 1
 fi
 
 set +e
-VPC_IP_RANGE="$("${extract_script}" 'VPCIPRANGE')"
-VPC_NAME="$("${extract_script}" 'VPCNAME')"
+VPC_IP_RANGE="$("${extract_config_value_script}" 'VPCIPRANGE')"
+VPC_NAME="$("${extract_config_value_script}" 'VPCNAME')"
 set -e
 
 if [ -z "${VPC_IP_RANGE}" ] || [ -z "${VPC_NAME}" ]
