@@ -84,24 +84,21 @@ fi
 
 push_to_repository_script="${HOME}/services/git/${repository_provider}/PushToRepository.sh"
 
-# Verify provider sub-driver script exists and is executable before delegating
-provider_script="${push_to_repository_script}"
-
-if [ ! -f "${provider_script}" ]
+if [ ! -f "${push_to_repository_script}" ]
 then
-	"${ECHO}" "Error: Git provider script not found at ${provider_script}" >&2
+	"${ECHO}" "Error: Git provider script not found at ${push_to_repository_script}" >&2
 	exit 1
 fi
 
-if [ ! -x "${provider_script}" ]
+if [ ! -x "${push_to_repository_script}" ]
 then
-	"${ECHO}" "Error: Git provider script at ${provider_script} is not executable." >&2
+	"${ECHO}" "Error: Git provider script at ${push_to_repository_script} is not executable." >&2
 	exit 1
 fi
 
 # Delegate push operation to the provider-specific sub-driver
 set +e
-"${provider_script}" "${source_directory}" "${repository_name}" "${repository_branch}" "${repository_owner}" "${repository_username}"
+"${push_to_repository_script}" "${source_directory}" "${repository_name}" "${repository_branch}" "${repository_owner}" "${repository_username}"
 exit_code="$?"
 set -e
 
