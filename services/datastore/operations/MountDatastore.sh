@@ -73,7 +73,6 @@ bucket_type="${1}"
 mode="${2}"
 additional_specifier="${3}"
 
-resolver_script="${resolve_bucket_name_script}"
 if [ ! -f "${resolve_bucket_name_script}" ] || [ ! -x "${resolve_bucket_name_script}" ]
 then
 	"${ECHO}" "Error: Bucket resolver script missing or not executable at ${resolve_bucket_name_script}" >&2
