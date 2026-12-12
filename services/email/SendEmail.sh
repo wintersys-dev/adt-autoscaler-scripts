@@ -122,24 +122,21 @@ then
 	message="MESSAGE RELATED TO MACHINE WITH IP ADDRESS: ${ip_address}: ${message}"
 fi
 
-# Verify email provider sub-driver script exists and is executable before delegating
-provider_script="${send_email_script}"
-
-if [ ! -f "${provider_script}" ]
+if [ ! -f "${send_email_script}" ]
 then
-	"${ECHO}" "Error: Email provider script not found at ${provider_script}" >&2
+	"${ECHO}" "Error: Email provider script not found at ${send_email_script}" >&2
 	exit 1
 fi
 
-if [ ! -x "${provider_script}" ]
+if [ ! -x "${send_email_script}" ]
 then
-	"${ECHO}" "Error: Email provider script at ${provider_script} is not executable." >&2
+	"${ECHO}" "Error: Email provider script at ${send_email_script} is not executable." >&2
 	exit 1
 fi
 
 # Delegate email dispatch to the provider-specific sub-driver
 set +e
-"${provider_script}" "${subject}" "${message}" "${to_address}" "${content_type}"
+"${send_email_script}" "${subject}" "${message}" "${to_address}" "${content_type}"
 exit_code="$?"
 set -e
 
