@@ -168,7 +168,6 @@ then
 	exit 1
 fi
 
-list_script="${list_database_script}"
 if [ ! -x "${list_database_script}" ]
 then
 	"${ECHO}" "Error: Database listing script missing or not executable at ${list_database_script}." >&2
