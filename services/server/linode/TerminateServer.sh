@@ -73,7 +73,7 @@ fi
 
 driver_dir="${linode_dir}/${orchestration_tool}"
 get_server_name_script="${linode_dir}/GetServerName.sh"
-list_server_i_ds_script="${linode_dir}/ListServerIDs.sh"
+list_server_ids_script="${linode_dir}/ListServerIDs.sh"
 shutdown_instance_script="${driver_dir}/shutdown_instance.sh"
 get_instance_status_script="${driver_dir}/get_instance_status.sh"
 delete_instance_script="${driver_dir}/delete_instance.sh"
@@ -103,7 +103,7 @@ linode_dir="${HOME}/services/server/linode"
 
 for req_script in \
 "${get_server_name_script}" \
-"${list_server_i_ds_script}" \
+"${list_server_ids_script}" \
 "${shutdown_instance_script}" \
 "${get_instance_status_script}" \
 "${delete_instance_script}"
@@ -127,7 +127,7 @@ then
 fi
 
 set +e
-server_id="$("${list_server_i_ds_script}" "${server_name}" | ${HEAD} -n 1)"
+server_id="$("${list_server_ids_script}" "${server_name}" | ${HEAD} -n 1)"
 id_status="$?"
 set -e
 
