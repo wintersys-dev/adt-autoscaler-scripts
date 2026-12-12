@@ -76,16 +76,14 @@ then
 	exit 1
 fi
 
-
-extract_script="${extract_config_value_script}"
-if [ ! -x "${extract_script}" ]
+if [ ! -x "${extract_config_value_script}" ]
 then
-	"${ECHO}" "Error: ExtractConfigValue.sh missing or not executable at ${extract_script}" >&2
+	"${ECHO}" "Error: ExtractConfigValue.sh missing or not executable at ${extract_config_value_script}" >&2
 	exit 1
 fi
 
 set +e
-CLOUDHOST="$("${extract_script}" 'CLOUDHOST')"
+CLOUDHOST="$("${extract_config_value_script}" 'CLOUDHOST')"
 set -e
 
 if [ -z "${CLOUDHOST}" ]
@@ -96,18 +94,16 @@ fi
 
 get_server_name_script="${HOME}/services/server/${CLOUDHOST}/GetServerName.sh"
 
-script_path="${get_server_name_script}"
-
 if [ ! -f "${script_path}" ]
 then
-	"${ECHO}" "Error: Script not found at ${script_path}" >&2
+	"${ECHO}" "Error: Script not found at ${get_server_name_script}" >&2
 	exit 1
 fi
 
-if [ ! -x "${script_path}" ]
+if [ ! -x "${get_server_name_script}" ]
 then
-	"${ECHO}" "Error: Script at ${script_path} is not executable." >&2
+	"${ECHO}" "Error: Script at ${get_server_name_script}is not executable." >&2
 	exit 1
 fi
 
-exec "${script_path}" "${server_ip}"
+exec "${get_server_name_script}" "${server_ip}"
