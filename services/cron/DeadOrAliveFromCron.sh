@@ -96,15 +96,14 @@ NO_REVERSE_PROXIES="$("${extract_config_value_script}" 'NOREVERSEPROXIES')"
 # Evaluate reverse proxy health if reverse proxies are enabled in this deployment
 if [ -n "${NO_REVERSE_PROXIES}" ] && [ "${NO_REVERSE_PROXIES}" != "0" ]
 then
-	rp_script="${dead_or_alive_reverse_proxies_script}"
-	if [ ! -x "${rp_script}" ]
+	if [ ! -x "${dead_or_alive_reverse_proxies_script}" ]
 	then
-		"${ECHO}" "Error: Reverse proxy health check script missing or not executable at ${rp_script}" >&2
+		"${ECHO}" "Error: Reverse proxy health check script missing or not executable at ${dead_or_alive_reverse_proxies_script}" >&2
 		exit 1
 	fi
 
 	set +e
-	"${rp_script}"
+	"${dead_or_alive_reverse_proxies_script}"
 	rp_exit_code="$?"
 	set -e
 
@@ -115,15 +114,14 @@ then
 fi
 
 # Evaluate webserver health
-ws_script="${dead_or_alive_webservers_script}"
-if [ ! -x "${ws_script}" ]
+if [ ! -x "${dead_or_alive_webservers_script}" ]
 then
-	"${ECHO}" "Error: Webserver health check script missing or not executable at ${ws_script}" >&2
+	"${ECHO}" "Error: Webserver health check script missing or not executable at ${dead_or_alive_webservers_script}" >&2
 	exit 1
 fi
 
 set +e
-"${ws_script}"
+"${dead_or_alive_webservers_script}"
 ws_exit_code="$?"
 set -e
 
