@@ -89,18 +89,16 @@ fi
 
 number_of_servers_script="${HOME}/services/server/${CLOUDHOST}/NumberOfServers.sh"
 
-script_path="${number_of_servers_script}"
-
-if [ ! -f "${script_path}" ]
+if [ ! -f "${number_of_servers_script}" ]
 then
-	"${ECHO}" "Error: Script not found at ${script_path}" >&2
+	"${ECHO}" "Error: Script not found at ${number_of_servers_script}" >&2
 	exit 1
 fi
 
-if [ ! -x "${script_path}" ]
+if [ ! -x "${number_of_servers_scripth}" ]
 then
-	"${ECHO}" "Error: Script at ${script_path} is not executable." >&2
+	"${ECHO}" "Error: Script at ${number_of_servers_script} is not executable." >&2
 	exit 1
 fi
 
-exec "${script_path}" "${server_type}"
+exec "${number_of_servers_script}" "${server_type}"
