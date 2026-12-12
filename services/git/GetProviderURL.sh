@@ -78,7 +78,7 @@ set -e
 
 if [ "${exit_code}" -ne 0 ]
 then
-	"${ECHO}" "Error: ${provider_script} exited with error code ${exit_code}." >&2
+	"${ECHO}" "Error: ${get_provider_url_script} exited with error code ${exit_code}." >&2
 	exit 1
 fi
 
