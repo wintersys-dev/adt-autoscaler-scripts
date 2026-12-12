@@ -75,22 +75,21 @@ then
 fi
 
 add_record_script="${HOME}/services/dns/${DNS_CHOICE}/AddRecord.sh"
-script_path="${add_record_script}"
 
-if [ ! -f "${script_path}" ]
+if [ ! -f "${add_record_script}" ]
 then
-	"${ECHO}" "Error: Script not found at ${script_path}" >&2
+	"${ECHO}" "Error: Script not found at ${add_record_script}" >&2
 	exit 1
 fi
 
-if [ ! -x "${script_path}" ]
+if [ ! -x "${add_record_script}" ]
 then
-	"${ECHO}" "Error: Script at ${script_path} is not executable." >&2
+	"${ECHO}" "Error: Script at ${add_record_script} is not executable." >&2
 	exit 1
 fi
 
 set +e
-"${script_path}" "${website_url}" "${ip}"
+"${add_record_script}" "${website_url}" "${ip}"
 exit_code="$?"
 set -e
 
