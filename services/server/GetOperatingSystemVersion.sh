@@ -63,14 +63,14 @@ then
 fi
 
 extract_script="${extract_config_value_script}"
-if [ ! -f "${extract_script}" ] || [ ! -x "${extract_script}" ]
+if [ ! -f "${extract_config_value_script}" ] || [ ! -x "${extract_config_value_script}" ]
 then
-	"${ECHO}" "Error: Configuration utility missing or not executable at ${extract_script}" >&2
+	"${ECHO}" "Error: Configuration utility missing or not executable at ${extract_config_value_script}" >&2
 	exit 1
 fi
 
 set +e
-BUILDOS="$("${extract_script}" 'BUILDOS')"
+BUILDOS="$("${extract_config_value_script}" 'BUILDOS')"
 exit_code="$?"
 set -e
 if [ "${exit_code}" -ne 0 ] || [ -z "${BUILDOS}" ]
@@ -80,7 +80,7 @@ then
 fi
 
 set +e
-BUILDOS_VERSION="$("${extract_script}" 'BUILDOSVERSION')"
+BUILDOS_VERSION="$("${extract_config_value_script}" 'BUILDOSVERSION')"
 exit_code="$?"
 set -e
 if [ "${exit_code}" -ne 0 ] || [ -z "${BUILDOS_VERSION}" ]
@@ -90,7 +90,7 @@ then
 fi
 
 set +e
-CLOUDHOST="$("${extract_script}" 'CLOUDHOST')"
+CLOUDHOST="$("${extract_config_value_script}" 'CLOUDHOST')"
 exit_code="$?"
 set -e
 if [ "${exit_code}" -ne 0 ] || [ -z "${CLOUDHOST}" ]
@@ -121,24 +121,22 @@ then
 		exit 0
 	elif [ "${BUILDOS}" = "debian" ]
 	then
-		os_name_script="${get_os_name_script}"
-		if [ ! -f "${os_name_script}" ] || [ ! -x "${os_name_script}" ]
+		if [ ! -f "${get_os_name_script}" ] || [ ! -x "${get_os_name_script}" ]
 		then
-			"${ECHO}" "Error: OS name utility missing or not executable at ${os_name_script}" >&2
+			"${ECHO}" "Error: OS name utility missing or not executable at ${get_os_name_script}" >&2
 			exit 1
 		fi
 
 		set +e
-		raw_os_name="$("${os_name_script}")"
 		exit_code="$?"
 		set -e
-		if [ "${exit_code}" -ne 0 ] || [ -z "${raw_os_name}" ]
+		if [ "${exit_code}" -ne 0 ] || [ -z "${os_name_script}" ]
 		then
 			"${ECHO}" "Error: Failed to resolve Debian OS codename." >&2
 			exit 1
 		fi
 
-		os_name="$(printf '%s\n' "${raw_os_name}" | "${AWK}" '{for (i=1; i<=NF; i++) $i=toupper(substr($i,1,1)) tolower(substr($i,2)); print}')"
+		os_name="$(printf '%s\n' "${os_name_script}" | "${AWK}" '{for (i=1; i<=NF; i++) $i=toupper(substr($i,1,1)) tolower(substr($i,2)); print}')"
 
 		# At the current time (2026) 14 and 15 are here for futureproofing, not for use
 		case "${BUILDOS_VERSION}" in
