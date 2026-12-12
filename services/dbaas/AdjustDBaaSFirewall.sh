@@ -169,9 +169,9 @@ then
 fi
 
 list_script="${list_database_script}"
-if [ ! -x "${list_script}" ]
+if [ ! -x "${list_database_script}" ]
 then
-	"${ECHO}" "Error: Database listing script missing or not executable at ${list_script}." >&2
+	"${ECHO}" "Error: Database listing script missing or not executable at ${list_database_script}." >&2
 	exit 1
 fi
 
@@ -179,7 +179,7 @@ trap 'unset LINODE_CLI_TOKEN' EXIT INT TERM
 export LINODE_CLI_TOKEN="${TOKEN}"
 
 set +e
-database_id="$("${list_script}" | ${JQ} -r --arg lbl "${label}" '.[] | select(.label | contains($lbl)) | .id' | "${HEAD}" -n 1)"
+database_id="$("${list_database_script}" | ${JQ} -r --arg lbl "${label}" '.[] | select(.label | contains($lbl)) | .id' | "${HEAD}" -n 1)"
 set -e
 
 unset LINODE_CLI_TOKEN
@@ -209,16 +209,14 @@ do
 done | "${SORT}" -u | "${TR}" '\n' ' ' | "${SED}" 's/[[:space:]]*$//'
 )"
 
-adjust_script="${update_database_firewall_script}"
-
-if [ ! -x "${adjust_script}" ]
+if [ ! -x "${update_database_firewall_script}" ]
 then
-	"${ECHO}" "Error: Adjustment script missing or not executable at ${adjust_script}." >&2
+	"${ECHO}" "Error: Adjustment script missing or not executable at ${update_database_firewall_script}." >&2
 	exit 1
 fi
 
 set +e
-"${adjust_script}" "${database_id}" "${ip_addresses}"
+"${update_database_firewall_script}" "${database_id}" "${ip_addresses}"
 exit_code="$?"
 set -e
 
