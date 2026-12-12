@@ -129,13 +129,13 @@ then
 		set +e
 		exit_code="$?"
 		set -e
-		if [ "${exit_code}" -ne 0 ] || [ -z "${os_name_script}" ]
+		if [ "${exit_code}" -ne 0 ] || [ -z "${get_os_name_script}" ]
 		then
 			"${ECHO}" "Error: Failed to resolve Debian OS codename." >&2
 			exit 1
 		fi
 
-		os_name="$(printf '%s\n' "${os_name_script}" | "${AWK}" '{for (i=1; i<=NF; i++) $i=toupper(substr($i,1,1)) tolower(substr($i,2)); print}')"
+		os_name="$(printf '%s\n' "${get_os_name_script}" | "${AWK}" '{for (i=1; i<=NF; i++) $i=toupper(substr($i,1,1)) tolower(substr($i,2)); print}')"
 
 		# At the current time (2026) 14 and 15 are here for futureproofing, not for use
 		case "${BUILDOS_VERSION}" in
