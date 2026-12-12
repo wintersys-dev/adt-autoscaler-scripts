@@ -76,22 +76,21 @@ then
 fi
 
 delete_record_script="${HOME}/services/dns/${DNS_CHOICE}/DeleteRecord.sh"
-script_path="${delete_record_script}"
 
-if [ ! -f "${script_path}" ]
+if [ ! -f "${delete_record_script}" ]
 then
-	"${ECHO}"  "Error: Script not found at ${script_path}" >&2
+	"${ECHO}"  "Error: Script not found at ${delete_record_script}" >&2
 	exit 1
 fi
 
-if [ ! -x "${script_path}" ]
+if [ ! -x "${delete_record_script}" ]
 then
-	"${ECHO}"  "Error: Script at ${script_path} is not executable." >&2
+	"${ECHO}"  "Error: Script at ${delete_record_script} is not executable." >&2
 	exit 1
 fi
 
 set +e
-"${script_path}" "${record_id}" "${website_url}"
+"${delete_record_script}" "${record_id}" "${website_url}"
 exit_code="$?"
 set -e
 
