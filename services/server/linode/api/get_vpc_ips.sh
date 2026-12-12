@@ -69,15 +69,14 @@ fi
 
 region="${1}"
 
-extract_script="${extract_config_value_script}"
-if [ ! -x "${extract_script}" ]
+if [ ! -x "${extract_config_value_script}" ]
 then
-	"${ECHO}" "Error: ExtractConfigValue.sh missing or not executable at ${extract_script}" >&2
+	"${ECHO}" "Error: ExtractConfigValue.sh missing or not executable at ${extract_config_value_script}" >&2
 	exit 1
 fi
 
 set +e
-TOKEN="$("${extract_script}" 'TOKEN')"
+TOKEN="$("${extract_config_value_script}" 'TOKEN')"
 set -e
 
 if [ -z "${TOKEN}" ]
