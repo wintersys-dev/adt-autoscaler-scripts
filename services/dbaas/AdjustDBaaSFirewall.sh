@@ -73,8 +73,6 @@ fi
 
 ip_to_delete="${1}"
 
-style_extractor="${extract_build_style_values_script}"
-
 set +e
 TOKEN="$("${extract_config_value_script}" 'TOKEN')"
 BUILD_IDENTIFIER="$("${extract_config_value_script}" 'BUILDIDENTIFIER')"
@@ -104,7 +102,7 @@ list_database_script="${HOME}/services/dbaas/${CLOUDHOST}/${orchestration_tool}/
 update_database_firewall_script="${HOME}/services/dbaas/${CLOUDHOST}/${orchestration_tool}/${database_engine}/update_database_firewall.sh"
 
 set +e
-orchestration_tool="$("${style_extractor}" "ORCHESTRATION_TOOL" | ${AWK} -F':' '{print $NF}')"
+orchestration_tool="$("${extract_build_style_values_script}" "ORCHESTRATION_TOOL" | ${AWK} -F':' '{print $NF}')"
 set -e
 
 if [ -z "${orchestration_tool}" ]
