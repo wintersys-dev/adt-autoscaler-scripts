@@ -87,15 +87,14 @@ fi
 
 list_instances_script="${HOME}/services/server/linode/${orchestration_tool}/list_instances.sh"
 
-extract_script="${extract_config_value_script}"
-if [ ! -x "${extract_script}" ]
+if [ ! -x "${extract_config_value_script}" ]
 then
-	"${ECHO}" "Error: ExtractConfigValue.sh missing or not executable at ${extract_script}" >&2
+	"${ECHO}" "Error: ExtractConfigValue.sh missing or not executable at ${extract_config_value_script}" >&2
 	exit 1
 fi
 
 set +e
-REGION="$("${extract_script}" 'REGION')"
+REGION="$("${extract_config_value_script}" 'REGION')"
 set -e
 
 if [ -z "${REGION}" ]
@@ -104,10 +103,9 @@ then
 	exit 1
 fi
 
-list_script="${list_instances_script}"
-if [ ! -x "${list_script}" ]
+if [ ! -x "${list_instances_script}" ]
 then
-	"${ECHO}" "Error: Instance listing script missing or not executable at ${list_script}" >&2
+	"${ECHO}" "Error: Instance listing script missing or not executable at ${list_instances_script}" >&2
 	exit 1
 fi
 
@@ -118,7 +116,7 @@ then
 fi
 
 set +e
-response="$("${list_script}" "${REGION}")"
+response="$("${list_instances_script}" "${REGION}")"
 list_status="$?"
 set -e
 
