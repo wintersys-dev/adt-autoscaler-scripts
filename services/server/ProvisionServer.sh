@@ -78,10 +78,8 @@ fi
 server_size="${1}"
 server_name="${2}"
 
-os_version_script="${get_operating_system_version_script}"
-cloud_init_script="${initialise_cloud_init_script}"
 
-if [ ! -x "${extract_script}" ] || [ ! -x "${os_version_script}" ] || [ ! -x "${cloud_init_script}" ]
+if [ ! -x "${extract_config_value_script}" ] || [ ! -x "${get_operating_system_version_script}" ] || [ ! -x "${initialise_cloud_init_script}" ]
 then
 	"${ECHO}" "Error: Required helper scripts missing or not executable under ${HOME}." >&2
 	exit 1
@@ -92,7 +90,7 @@ CLOUDHOST="$("${extract_config_value_script}" 'CLOUDHOST')"
 REGION="$("${extract_config_value_script}" 'REGION')"
 ACTIVE_FIREWALLS="$("${extract_config_value_script}" 'ACTIVEFIREWALLS')"
 BUILD_FROM_SNAPSHOT="$("${extract_config_value_script}" 'BUILDFROMSNAPSHOT')"
-OS_CHOICE="$("${os_version_script}" 2>/dev/null | ${SED} "s/'//g")"
+OS_CHOICE="$("${get_operating_system_version_script}" 2>/dev/null | ${SED} "s/'//g")"
 set -e
 
 if [ -z "${CLOUDHOST}" ] || [ -z "${REGION}" ]
@@ -125,7 +123,7 @@ snapshot_id=""
 if [ "${BUILD_FROM_SNAPSHOT}" = "1" ]
 then
 	set +e
-	snapshot_id="$("${extract_script}" 'SNAPSHOTID')"
+	snapshot_id="$("${extract_config_value_script}" 'SNAPSHOTID')"
 	set -e
 fi
 
