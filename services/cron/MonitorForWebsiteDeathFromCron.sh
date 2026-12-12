@@ -106,15 +106,14 @@ cleanup()
 trap cleanup EXIT INT TERM HUP QUIT
 
 # Verify and execute the website death monitoring script
-monitor_script="${monitor_for_website_death_script}"
-if [ ! -x "${monitor_script}" ]
+if [ ! -x "${monitor_for_website_death_script}" ]
 then
-	"${ECHO}" "Error: Website monitoring script missing or not executable at ${monitor_script}" >&2
+	"${ECHO}" "Error: Website monitoring script missing or not executable at ${monitor_for_website_death_script}" >&2
 	exit 1
 fi
 
 set +e
-"${monitor_script}"
+"${monitor_for_website_death_script}"
 monitor_exit_code="$?"
 set -e
 
