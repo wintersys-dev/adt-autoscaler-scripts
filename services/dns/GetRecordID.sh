@@ -76,22 +76,21 @@ then
 fi
 
 get_record_id_script="${HOME}/services/dns/${DNS_CHOICE}/GetRecordID.sh"
-script_path="${get_record_id_script}"
 
-if [ ! -f "${script_path}" ]
+if [ ! -f "${get_record_id_script}" ]
 then
-	"${ECHO}" "Error: Script not found at ${script_path}" >&2
+	"${ECHO}" "Error: Script not found at ${get_record_id_script}" >&2
 	exit 1
 fi
 
-if [ ! -x "${script_path}" ]
+if [ ! -x "${get_record_id_script}" ]
 then
-	"${ECHO}" "Error: Script at ${script_path} is not executable." >&2
+	"${ECHO}" "Error: Script at ${get_record_id_script} is not executable." >&2
 	exit 1
 fi
 
 set +e
-"${script_path}" "${website_url}" "${ip}"
+"${get_record_id_script}" "${website_url}" "${ip}"
 exit_code="$?"
 set -e
 
