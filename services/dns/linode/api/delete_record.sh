@@ -84,42 +84,21 @@ then
 	exit 1
 fi
 
-HTTP_CODE="$(${ECHO} "${RESPONSE}" | ${GREP} '^HTTP_STATUS:' | "${CUT}" -d':' -f2)"
-RESPONSE_BODY="$(${ECHO} "${RESPONSE}" | ${SED} '/^HTTP_STATUS:/d')"
+# Separate the HTTP status code and JSON response body
+HTTP_CODE="${RESPONSE##*HTTP_STATUS:}"
+RESPONSE_BODY="${RESPONSE%HTTP_STATUS:*}"
 
+# Evaluate HTTP status code and handle API errors explicitly
 case "${HTTP_CODE}" in
 	200|204)
-		"${ECHO}" "Success: DNS record ${record_id} deleted cleanly from domain ${domain_id}." >&2
+		"${PRINTF}" '%s\n' "Success: DNS record ${record_id} deleted cleanly from domain ${domain_id}." >&2
 		exit 0
 		;;
-	400)
-		"${ECHO}" "Error 400: Bad Request. Check syntax or target endpoint schema." >&2
-		"${ECHO}" "API Detail: ${RESPONSE_BODY}" >&2
-		exit 1
-		;;
-	401)
-		"${ECHO}" "Error 401: Unauthorized. Your authentication TOKEN is invalid or has expired." >&2
-		exit 1
-		;;
-	403)
-		"${ECHO}" "Error 403: Forbidden. Token lacks permissions to delete DNS records under domain ${domain_id}." >&2
-		exit 1
-		;;
-	404)
-		"${ECHO}" "Error 404: Not Found. Domain ${domain_id} or record ${record_id} does not exist." >&2
-		exit 1
-		;;
-	429)
-		"${ECHO}" "Error 429: Rate Limit Exceeded. Back off request frequency." >&2
-		exit 1
-		;;
-	5*)
-		"${ECHO}" "Error ${HTTP_CODE}: Linode Gateway or Remote Server Exception." >&2
-		exit 1
-		;;
 	*)
-		"${ECHO}" "Error ${HTTP_CODE}: Remote endpoint refused connection or threw an unexpected code." >&2
-		"${ECHO}" "API Detail: ${RESPONSE_BODY}" >&2
+		error_reason="$("${PRINTF}" '%s\n' "${RESPONSE_BODY}" | "${JQ}" -r '[.errors[]? | if .field then "\(.field): \(.reason)" else .reason end] | join("; ")' 2>/dev/null || true)"
+		[ -z "${error_reason}" ] && error_reason="${RESPONSE_BODY}"
+		"${PRINTF}" '%s\n' "Error ${HTTP_CODE:-UNKNOWN}: ${error_reason:-Failed to delete DNS record ${record_id} from domain ${domain_id}}" >&2
 		exit 1
 		;;
 esac
+
