@@ -106,46 +106,21 @@ then
 	exit 1
 fi
 
-# Extract HTTP status code and response body using strict POSIX filtering
-HTTP_CODE="$(printf '%s\n' "${RESPONSE}" | "${GREP}" '^HTTP_STATUS:' | "${CUT}" -d':' -f2)"
-RESPONSE_BODY="$(printf '%s\n' "${RESPONSE}" | "${SED}" '/^HTTP_STATUS:/d')"
+# Separate the HTTP status code and JSON response body
+HTTP_CODE="${RESPONSE##*HTTP_STATUS:}"
+RESPONSE_BODY="${RESPONSE%HTTP_STATUS:*}"
 
-# Evaluate the API response code
+# Evaluate HTTP status code and emit response JSON on success
 case "${HTTP_CODE}" in
 	200|201)
-		printf '%s\n' "${RESPONSE_BODY}"
+		"${PRINTF}" '%s\n' "${RESPONSE_BODY}"
 		exit 0
 		;;
-	400)
-		"${ECHO}" "Error 400: Bad Request. Check zone_id (${zone_id}) or record_id (${record_id}) format." >&2
-		"${ECHO}" "API Detail: ${RESPONSE_BODY}" >&2
-		exit 1
-		;;
-	401)
-		"${ECHO}" "Error 401: Unauthorized. Your Cloudflare API token or credentials are invalid." >&2
-		exit 1
-		;;
-	403)
-		"${ECHO}" "Error 403: Forbidden. Credentials lack permission to delete DNS records for this zone." >&2
-		exit 1
-		;;
-	404)
-		"${ECHO}" "Error 404: Not Found. Verify that zone_id (${zone_id}) and record_id (${record_id}) exist." >&2
-		"${ECHO}" "API Detail: ${RESPONSE_BODY}" >&2
-		exit 1
-		;;
-	429)
-		"${ECHO}" "Error 429: Rate Limit Exceeded. Back off request frequency." >&2
-		exit 1
-		;;
-	5*)
-		"${ECHO}" "Error ${HTTP_CODE}: Cloudflare API or Upstream Server Exception." >&2
-		"${ECHO}" "API Detail: ${RESPONSE_BODY}" >&2
-		exit 1
-		;;
 	*)
-		"${ECHO}" "Error ${HTTP_CODE:-UNKNOWN}: Unexpected response from Cloudflare API." >&2
-		"${ECHO}" "API Detail: ${RESPONSE_BODY}" >&2
+		error_reason="$("${PRINTF}" '%s\n' "${RESPONSE_BODY}" | "${JQ}" -r '[.errors[]? | if .code then "[\(.code)] \(.message)" else .message end] | join("; ")' 2>/dev/null || true)"
+		[ -z "${error_reason}" ] && error_reason="${RESPONSE_BODY}"
+		"${PRINTF}" '%s\n' "Error ${HTTP_CODE:-UNKNOWN}: ${error_reason:-Cloudflare DNS record deletion failed for record ${record_id} in zone ${zone_id}}" >&2
 		exit 1
 		;;
 esac
+
