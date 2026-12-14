@@ -64,7 +64,7 @@ then
 fi
 
 # Strip any accidental whitespace/newlines from website_url to prevent curl exit code 3
-website_url="$(printf '%s' "${1}" | "${TR}" -d '[:space:]')"
+website_url="$("${PRINTF}" '%s' "${1}" | "${TR}" -d '[:space:]')"
 
 if [ -z "${website_url}" ]
 then
@@ -83,14 +83,14 @@ then
 	exit 1
 fi
 
-zone_name="$(printf '%s\n' "${website_url}" | "${CUT}" -d'.' -f2-)"
+zone_name="$("${PRINTF}" '%s\n' "${website_url}" | "${CUT}" -d'.' -f2-)"
 
 set +e
 zone_id="$("${get_zone_id_script}" "${zone_name}")"
 ZONE_EXIT="$?"
 set -e
 
-zone_id="$(printf '%s' "${zone_id}" | "${TR}" -d '[:space:]')"
+zone_id="$("${PRINTF}" '%s' "${zone_id}" | "${TR}" -d '[:space:]')"
 
 if [ "${ZONE_EXIT}" -ne 0 ] || [ -z "${zone_id}" ]
 then
@@ -105,10 +105,10 @@ set +e
 case "${DNS_SECURITY_KEY}" in
 	*::*)
 		api_token="${DNS_SECURITY_KEY#*:::}"
-		RESPONSE="$(printf 'Authorization: Bearer %s\n' "${api_token}" | "${CURL}" -H @- -sS -G --data-urlencode "type=A" --data-urlencode "name=${website_url}" -w "\nHTTP_STATUS:%{http_code}" "${API_URL}" -H "Content-Type: application/json" 2>&1)"
+		RESPONSE="$("${PRINTF}" 'Authorization: Bearer %s\n' "${api_token}" | "${CURL}" -H @- -sS -G --data-urlencode "type=A" --data-urlencode "name=${website_url}" -w "\nHTTP_STATUS:%{http_code}" "${API_URL}" -H "Content-Type: application/json" 2>&1)"
 		;;
 	*)
-		RESPONSE="$(printf 'X-Auth-Email: %s\nX-Auth-Key: %s\n' "${DNS_USERNAME}" "${DNS_SECURITY_KEY}" | "${CURL}" -H @- -sS -G --data-urlencode "type=A" --data-urlencode "name=${website_url}" -w "\nHTTP_STATUS:%{http_code}" "${API_URL}" -H "Content-Type: application/json" 2>&1)"
+		RESPONSE="$("${PRINTF}" 'X-Auth-Email: %s\nX-Auth-Key: %s\n' "${DNS_USERNAME}" "${DNS_SECURITY_KEY}" | "${CURL}" -H @- -sS -G --data-urlencode "type=A" --data-urlencode "name=${website_url}" -w "\nHTTP_STATUS:%{http_code}" "${API_URL}" -H "Content-Type: application/json" 2>&1)"
 		;;
 esac
 CURL_EXIT="$?"
