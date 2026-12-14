@@ -125,7 +125,7 @@ do
 
 	if [ "${ip_status}" -eq 0 ] && [ -n "${response}" ]
 	then
-		output="$(printf '%s\n' "${response}" | "${JQ}" -r '(.ipv4.vpc // [])[] | .address')"
+		output="$("${PRINTF}" '%s\n' "${response}" | "${JQ}" -r '(.ipv4.vpc // [])[] | .address')"
 
 		if [ -z "${output}" ] || [ "${output}" = "null" ]
 		then
