@@ -71,24 +71,24 @@ cleanup() {
 }
 
 #If we are trying to build a webserver before the toolkit has been fully installed, we don't want to do anything, so exit
-if [ "`"${list_from_datastore_script}" "config" "INSTALLED_SUCCESSFULLY"`" = "" ]
+if [ "$("$list_from_datastore_script" config INSTALLED_SUCCESSFULLY)" = "" ]
 then
 	exit
 fi
 
 buildno="${1}" #This script is passed a buildno as a parameter meaning is this "build 1" or "build 2" or "build n" of a multi webserver build cycle
 trap "cleanup ${buildno}" TERM
-start=`"${DATE}" +%s`
+start=$("$DATE" +%s)
 
-SIZE="`"${extract_config_value_script}" 'WSSERVERTYPE'`"
-REGION="`"${extract_config_value_script}" 'REGION'`"
-ALGORITHM="`"${extract_config_value_script}" 'ALGORITHM'`"
-CLOUDHOST="`"${extract_config_value_script}" 'CLOUDHOST'`"
-BUILD_IDENTIFIER="`"${extract_config_value_script}" 'BUILDIDENTIFIER'`"
-SERVER_USER="`"${extract_config_value_script}" 'SERVERUSER'`"
-SERVER_USER_PASSWORD="`"${extract_config_value_script}" 'SERVERUSERPASSWORD'`"
-SSH_PORT="`"${extract_config_value_script}" 'SSHPORT'`"
-NO_REVERSE_PROXIES="`"${extract_config_value_script}" 'NOREVERSEPROXIES'`"
+SIZE=$("$extract_config_value_script" WSSERVERTYPE)
+REGION=$("${extract_config_value_script}" REGION)
+ALGORITHM=$("${extract_config_value_script}" ALGORITHM)
+CLOUDHOST=$("${extract_config_value_script}" CLOUDHOST)
+BUILD_IDENTIFIER=$("${extract_config_value_script}" BUILDIDENTIFIER)
+SERVER_USER=$("${extract_config_value_script}" SERVERUSER)
+SERVER_USER_PASSWORD=$("${extract_config_value_script}" SERVERUSERPASSWORD)
+SSH_PORT=$("${extract_config_value_script}" SSHPORT)
+NO_REVERSE_PROXIES=$("${extract_config_value_script}" NOREVERSEPROXIES)
 OPTIONS=" -o ConnectTimeout=10 -o ConnectionAttempts=10 -o UserKnownHostsFile=/dev/null -o StrictHostKeyChecking=no "
 BUILD_KEY="${HOME}/.ssh/id_${ALGORITHM}_AGILE_DEPLOYMENT_BUILD_KEY_${BUILD_IDENTIFIER}"
 
