@@ -69,7 +69,7 @@ fi
 
 server_id="${1}"
 
-if ! printf '%s\n' "${server_id}" | "${GREP}" -Eq '^[0-9]+$'
+if ! "${PRINTF}" '%s\n' "${server_id}" | "${GREP}" -Eq '^[0-9]+$'
 then
 	"${ECHO}" "Error: Invalid numeric Linode server ID '${server_id}'." >&2
 	exit 1
@@ -98,7 +98,7 @@ then
 fi
 
 set +e
-RESPONSE="$(printf 'Authorization: Bearer %s\n' "${TOKEN}" | "${CURL}" -H @- -s --connect-timeout 15 --max-time 60 "https://api.linode.com/v4/linode/instances/${server_id}/ips" -w "\nHTTP_STATUS:%{http_code}")"
+RESPONSE="$("${PRINTF}" 'Authorization: Bearer %s\n' "${TOKEN}" | "${CURL}" -H @- -s --connect-timeout 15 --max-time 60 "https://api.linode.com/v4/linode/instances/${server_id}/ips" -w "\nHTTP_STATUS:%{http_code}")"
 set -e
 
 HTTP_CODE="$("${PRINTF}" '%s\n' "${RESPONSE}" | "${GREP}" "HTTP_STATUS:" | "${CUT}" -d':' -f2)"
