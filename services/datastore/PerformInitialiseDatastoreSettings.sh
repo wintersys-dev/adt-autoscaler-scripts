@@ -143,7 +143,7 @@ fi
 # Safely escape sed replacement special characters (&, \, and delimiter |)
 escape_sed_rep()
 {
-	printf '%s' "${1}" | "${SED}" -e 's/[\\&|]/\\&/g'
+	"${PRINTF}" '%s' "${1}" | "${SED}" -e 's/[\\&|]/\\&/g'
 }
 
 escaped_access="$(escape_sed_rep "${S3_ACCESS_KEY}")"
@@ -151,7 +151,7 @@ escaped_secret="$(escape_sed_rep "${S3_SECRET_KEY}")"
 escaped_location="$(escape_sed_rep "${S3_LOCATION}")"
 escaped_host="$(escape_sed_rep "${S3_HOST_BASE}")"
 
-primary_host="$(printf '%s' "${S3_HOST_BASE}" | "${AWK}" -F'|' '{print $1}')"
+primary_host="$("${PRINTF}" '%s' "${S3_HOST_BASE}" | "${AWK}" -F'|' '{print $1}')"
 
 # 1. Configure s3cmd (and s3fs compatibility profile)
 if [ "$("${style_checker}" 'DATASTORETOOL:s3cmd')" = "1" ] || [ "$("${style_checker}" 'DATASTOREMOUNTTOOL:s3fs')" = "1" ]
