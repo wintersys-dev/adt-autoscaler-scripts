@@ -70,7 +70,7 @@ fi
 
 server_id="${1}"
 
-if ! printf '%s\n' "${server_id}" | "${GREP}" -Eq '^[0-9]+$'
+if ! "${PRINTF}" '%s\n' "${server_id}" | "${GREP}" -Eq '^[0-9]+$'
 then
 	"${ECHO}" "Error: Invalid numeric Linode server ID '${server_id}'." >&2
 	exit 1
