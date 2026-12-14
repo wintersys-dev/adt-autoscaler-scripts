@@ -132,7 +132,7 @@ then
 	exit 1
 fi
 
-output="$(printf '%s\n' "${response}" | "${JQ}" -r --arg ip "${server_ip}" '.[] | select((.nat_1_1 // "") == $ip) | .address' | "${HEAD}" -n 1)"
+output="$("${PRINTF}" '%s\n' "${response}" | "${JQ}" -r --arg ip "${server_ip}" '.[] | select((.nat_1_1 // "") == $ip) | .address' | "${HEAD}" -n 1)"
 
 if [ -z "${output}" ] || [ "${output}" = "null" ]
 then
