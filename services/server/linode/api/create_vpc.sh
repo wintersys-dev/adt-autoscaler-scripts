@@ -69,7 +69,7 @@ fi
 
 vpc_payload="${1}"
 
-if [ -x /usr/bin/jq ] && ! printf '%s\n' "${vpc_payload}" | "${JQ}" -e . >/dev/null 2>&1
+if [ -x /usr/bin/jq ] && ! "${PRINTF}" '%s\n' "${vpc_payload}" | "${JQ}" -e . >/dev/null 2>&1
 then
 	"${ECHO}" "Error: VPC configuration payload is not valid JSON." >&2
 	exit 1
@@ -98,7 +98,7 @@ then
 fi
 
 set +e
-RESPONSE="$(printf 'Authorization: Bearer %s\n' "${TOKEN}" | "${CURL}" -H @- -s --connect-timeout 15 --max-time 60 -X POST "https://api.linode.com/v4/vpcs" -H "Content-Type: application/json" -d "${vpc_payload}" -w "\nHTTP_STATUS:%{http_code}")"
+RESPONSE="$("${PRINTF}" 'Authorization: Bearer %s\n' "${TOKEN}" | "${CURL}" -H @- -s --connect-timeout 15 --max-time 60 -X POST "https://api.linode.com/v4/vpcs" -H "Content-Type: application/json" -d "${vpc_payload}" -w "\nHTTP_STATUS:%{http_code}")"
 set -e
 
 HTTP_CODE="$("${PRINTF}" '%s\n' "${RESPONSE}" | "${GREP}" "HTTP_STATUS:" | "${CUT}" -d':' -f2)"
