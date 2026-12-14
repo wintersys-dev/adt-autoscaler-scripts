@@ -104,7 +104,7 @@ autoscaler_name=$("$get_server_name_script" "${autoscalerip}")
 "${ECHO}" "${0} $("$DATE"): Autoscaler name is ${autoscaler_name}" \
 	>> "${scaling_log}"
 
-autoscaler_no=$(printf '%s\n' "${autoscaler_name}" | "$AWK" -F'-' '{print $2}')
+autoscaler_no=$("${PRINTF}" '%s\n' "${autoscaler_name}" | "$AWK" -F'-' '{print $2}')
 ws_prefix="ws-${REGION}-${BUILD_IDENTIFIER}-${autoscaler_no}"
 initial_no_webservers=$("$get_server_public_ip_addresses_script" "${ws_prefix}" | "$WC" -w)
 
