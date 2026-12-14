@@ -63,7 +63,7 @@ then
 fi
 
 # Strip any accidental whitespace/newlines from zone_id to prevent curl exit code 3
-zone_id="$(printf '%s' "${1}" | "${TR}" -d '[:space:]')"
+zone_id="$("${PRINTF}" '%s' "${1}" | "${TR}" -d '[:space:]')"
 json_payload="${2}"
 
 if [ -z "${zone_id}" ]
