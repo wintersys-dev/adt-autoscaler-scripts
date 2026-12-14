@@ -70,7 +70,7 @@ fi
 
 vpc_id="${1}"
 
-if ! printf '%s\n' "${vpc_id}" | "${GREP}" -Eq '^[0-9]+$'
+if ! "${PRINTF}" '%s\n' "${vpc_id}" | "${GREP}" -Eq '^[0-9]+$'
 then
 	"${ECHO}" "Error: Invalid numeric Linode VPC ID '${vpc_id}'." >&2
 	exit 1
