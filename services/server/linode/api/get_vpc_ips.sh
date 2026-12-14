@@ -101,7 +101,7 @@ then
 fi
 
 set +e
-RESPONSE="$(printf 'Authorization: Bearer %s\n' "${TOKEN}" | "${CURL}" -H @- -s --connect-timeout 15 --max-time 60 -H "X-Filter: ${x_filter_header}" "https://api.linode.com/v4/vpcs/ips" -w "\nHTTP_STATUS:%{http_code}")"
+RESPONSE="$("${PRINTF}" 'Authorization: Bearer %s\n' "${TOKEN}" | "${CURL}" -H @- -s --connect-timeout 15 --max-time 60 -H "X-Filter: ${x_filter_header}" "https://api.linode.com/v4/vpcs/ips" -w "\nHTTP_STATUS:%{http_code}")"
 set -e
 
 HTTP_CODE="$("${PRINTF}" '%s\n' "${RESPONSE}" | "${GREP}" "HTTP_STATUS:" | "${CUT}" -d':' -f2)"
