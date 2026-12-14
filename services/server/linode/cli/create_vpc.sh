@@ -104,10 +104,10 @@ case "${vpc_payload}" in
 			"${ECHO}" "Error: ${JQ} required to parse JSON VPC payload." >&2
 			exit 1
 		fi
-		vpc_label="$(printf '%s\n' "${vpc_payload}" | "${JQ}" -r '.label // empty')"
-		vpc_region="$(printf '%s\n' "${vpc_payload}" | "${JQ}" -r '.region // empty')"
-		sub_label="$(printf '%s\n' "${vpc_payload}" | "${JQ}" -r '.subnets[0].label // "adt-subnet"')"
-		sub_ipv4="$(printf '%s\n' "${vpc_payload}" | "${JQ}" -r '.subnets[0].ipv4 // empty')"
+		vpc_label="$("${PRINTF}" '%s\n' "${vpc_payload}" | "${JQ}" -r '.label // empty')"
+		vpc_region="$("${PRINTF}" '%s\n' "${vpc_payload}" | "${JQ}" -r '.region // empty')"
+		sub_label="$("${PRINTF}" '%s\n' "${vpc_payload}" | "${JQ}" -r '.subnets[0].label // "adt-subnet"')"
+		sub_ipv4="$("${PRINTF}" '%s\n' "${vpc_payload}" | "${JQ}" -r '.subnets[0].ipv4 // empty')"
 		/usr/local/bin/linode-cli --no-defaults --json vpcs create \
 		--label "${vpc_label}" \
 		--region "${vpc_region}" \
