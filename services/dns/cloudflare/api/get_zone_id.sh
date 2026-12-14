@@ -62,7 +62,7 @@ then
 fi
 
 # Strip any accidental whitespace/newlines from zone_name to prevent curl exit code 3
-zone_name="$(printf '%s' "${1}" | "${TR}" -d '[:space:]')"
+zone_name="$("${PRINTF}" '%s' "${1}" | "${TR}" -d '[:space:]')"
 
 if [ -z "${zone_name}" ]
 then
@@ -88,10 +88,10 @@ set +e
 case "${DNS_SECURITY_KEY}" in
 	*::*)
 		api_token="${DNS_SECURITY_KEY#*:::}"
-		RESPONSE="$(printf 'Authorization: Bearer %s\n' "${api_token}" | "${CURL}" -H @- -sS -G --data-urlencode "name=${zone_name}" -w "\nHTTP_STATUS:%{http_code}" "${API_URL}" -H "Content-Type: application/json" 2>&1)"
+		RESPONSE="$("${PRINTF}" 'Authorization: Bearer %s\n' "${api_token}" | "${CURL}" -H @- -sS -G --data-urlencode "name=${zone_name}" -w "\nHTTP_STATUS:%{http_code}" "${API_URL}" -H "Content-Type: application/json" 2>&1)"
 		;;
 	*)
-		RESPONSE="$(printf 'X-Auth-Email: %s\nX-Auth-Key: %s\n' "${DNS_USERNAME}" "${DNS_SECURITY_KEY}" | "${CURL}" -H @- -sS -G --data-urlencode "name=${zone_name}" -w "\nHTTP_STATUS:%{http_code}" "${API_URL}" -H "Content-Type: application/json" 2>&1)"
+		RESPONSE="$("${PRINTF}" 'X-Auth-Email: %s\nX-Auth-Key: %s\n' "${DNS_USERNAME}" "${DNS_SECURITY_KEY}" | "${CURL}" -H @- -sS -G --data-urlencode "name=${zone_name}" -w "\nHTTP_STATUS:%{http_code}" "${API_URL}" -H "Content-Type: application/json" 2>&1)"
 		;;
 esac
 CURL_EXIT="$?"
