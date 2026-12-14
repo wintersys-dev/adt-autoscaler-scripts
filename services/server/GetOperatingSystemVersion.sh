@@ -100,7 +100,7 @@ fi
 
 if [ -f "${HOME}/DROPLET" ] || [ "${CLOUDHOST}" = "digitalocean" ]
 then
-	do_version="$(printf '%s\n' "${BUILDOS_VERSION}" | "${SED}" 's/\./-/g')"
+	do_version="$("${PRINTF}" '%s\n' "${BUILDOS_VERSION}" | "${SED}" 's/\./-/g')"
 	if [ "${BUILDOS}" = "ubuntu" ]
 	then
 		"${ECHO}" "ubuntu-${do_version}-x64"
@@ -135,7 +135,7 @@ then
 			exit 1
 		fi
 
-		os_name="$(printf '%s\n' "${get_os_name_script}" | "${AWK}" '{for (i=1; i<=NF; i++) $i=toupper(substr($i,1,1)) tolower(substr($i,2)); print}')"
+		os_name="$("${PRINTF}" '%s\n' "${get_os_name_script}" | "${AWK}" '{for (i=1; i<=NF; i++) $i=toupper(substr($i,1,1)) tolower(substr($i,2)); print}')"
 
 		# At the current time (2026) 14 and 15 are here for futureproofing, not for use
 		case "${BUILDOS_VERSION}" in
