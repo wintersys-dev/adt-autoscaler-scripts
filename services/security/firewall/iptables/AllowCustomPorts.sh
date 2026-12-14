@@ -155,7 +155,7 @@ then
 		case "${port_token}" in
 			*ipv4*)
 				port="$("${PRINTF}" '%s\n' "${port_token}" | "${AWK}" -F'|' '{print $1}')"
-				ip_address="$(printf '%s\n' "${port_token}" | "${AWK}" -F'|' '{print $4}')"
+				ip_address="$("${PRINTF}" '%s\n' "${port_token}" | "${AWK}" -F'|' '{print $4}')"
 				if [ "$("${PRINTF}"'%s\n' "${port_token}" | "${AWK}" -F'|' '{print $6}')" = "DELETE" ]
 				then
 					delete="yes"
