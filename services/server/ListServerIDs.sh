@@ -113,7 +113,7 @@ fi
 
 if [ -n "${result}" ]
 then
-	filtered_result="$(printf '%s\n' "${result}" | "${GREP}" -v 'Error' || true)"
+	filtered_result="$("${PRINTF}" '%s\n' "${result}" | "${GREP}" -v 'Error' || true)"
 	if [ -n "${filtered_result}" ]
 	then
 		"${ECHO}" "${filtered_result}"
