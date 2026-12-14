@@ -100,11 +100,11 @@ OPTIONS="${OPTIONS} -o UserKnownHostsFile=/dev/null -o StrictHostKeyChecking=no"
 BUILD_KEY="${HOME}/.ssh/id_${ALGORITHM}_AGILE_DEPLOYMENT_BUILD_KEY_${BUILD_IDENTIFIER}"
 SUDO="DEBIAN_FRONTEND=noninteractive ${ECHO} ${SERVER_USER_PASSWORD} | ${SUDO} -S"
 
-rnd=$(printf '%s\n' "${SERVER_USER}" | "$FOLD" -w 4 | "$HEAD" -n 1)
+rnd=$("${PRINTF}" '%s\n' "${SERVER_USER}" | "$FOLD" -w 4 | "$HEAD" -n 1)
 rnd="${rnd}-$("$OPENSSL" rand -base64 32 | "$TR" -cd 'a-zA-Z0-9' | "$CUT" -b 1-4)"
 autoscalerip=$("$get_public_ip_script")
 autoscaler_name=$("$get_server_name_script" "${autoscalerip}")
-autoscaler_no=$(printf '%s\n' "${autoscaler_name}" | "$AWK" -F'-' '{print $2}')
+autoscaler_no=$("${PRINTF}" '%s\n' "${autoscaler_name}" | "$AWK" -F'-' '{print $2}')
 webserver_name="ws-${REGION}-${BUILD_IDENTIFIER}-${autoscaler_no}-${rnd}"
 
 if [ ! -d "${HOME}/logs/build_webserver" ]
