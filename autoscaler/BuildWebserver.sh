@@ -95,12 +95,12 @@ BUILD_KEY="${HOME}/.ssh/id_${ALGORITHM}_AGILE_DEPLOYMENT_BUILD_KEY_${BUILD_IDENT
 SUDO=" DEBIAN_FRONTEND=noninteractive ${ECHO} ${SERVER_USER_PASSWORD} | ${SUDO} -S "
 
 #Setup the webserver name taking into account which autoscaler it belongs to embedded in its name if this is a multi autoscaler deployment
-rnd="`${ECHO} ${SERVER_USER} | ${FOLD} -w 4 | ${HEAD} -n 1`"
-rnd="${rnd}-`${OPENSSL} rand -base64 32 | ${TR} -cd 'a-zA-Z0-9' | "${CUT}" -b 1-4`"
+rnd=$(printf '%s\n' "${SERVER_USER}" | "$FOLD" -w 4 | "$HEAD" -n 1)
+rnd="${rnd}-$("$OPENSSL" rand -base64 32 | "$TR" -cd 'a-zA-Z0-9' | "$CUT" -b 1-4)"
 server_type="ws-${REGION}-${BUILD_IDENTIFIER}"
-autoscalerip="`"${get_public_ip_script}"`"
-autoscaler_name="`"${get_server_name_script}" ${autoscalerip}`"
-autoscaler_no="`${ECHO} ${autoscaler_name} | ${AWK} -F'-' '{print $2}'`"
+autoscalerip=$("${get_public_ip_script}")
+autoscaler_name=$("${get_server_name_script}" ${autoscalerip})
+autoscaler_no=$(${ECHO} ${autoscaler_name} | ${AWK} -F'-' '{print $2}')
 webserver_name="ws-${REGION}-${BUILD_IDENTIFIER}-${autoscaler_no}-${rnd}"
 
 if [ ! -d ${HOME}/logs/build_webserver ]
@@ -108,8 +108,8 @@ then
 	"${MKDIR}" -p ${HOME}/logs/build_webserver
 fi
 
-log_file="webserver_out_`${DATE} | ${SED} 's/ //g'`"
-err_file="webserver_err_`${DATE} | ${SED} 's/ //g'`"
+log_file="webserver_out_$(${DATE} | ${SED} 's/ //g')
+err_file="webserver_err_$(${DATE} | ${SED} 's/ //g')
 
 "${ECHO}" "Log file is at: ${HOME}/logs/build_webserver/${log_file}"
 "${ECHO}" "Error file is at: ${HOME}/logs/build_webserver/${err_file}"
@@ -135,13 +135,13 @@ done
 
 if [ "${count}" = "10" ]
 then
-	"${ECHO}" "${0} `${DATE}`: Failed to build webserver with name ${webserver_name} - this is most likely an issue with your provider (${CLOUDHOST}) check their status page" >> ${HOME}/logs/${logdir}/MonitoringWebserverBuildLog.log
+	"${ECHO}" "${0} $("${DATE}"): Failed to build webserver with name ${webserver_name} - this is most likely an issue with your provider (${CLOUDHOST}) check their status page" >> "${HOME}/logs/${logdir}/MonitoringWebserverBuildLog.log"
 	"${KILL}" -TERM $$
 fi
 
-"${ECHO}" "${0} `${DATE}`: Interrogating for webserver instance being available....if this goes on forever there is a problem"
+"${ECHO}" "${0} $("${DATE}"): Interrogating for webserver instance being available....if this goes on forever there is a problem"
 
-while [ "`"${is_instance_running_script}" ${webserver_name}`" != "running" ]
+while [ "$("$is_instance_running_script" "${webserver_name}")" != "running" ]
 do
 	"${SLEEP}" 5
 done
@@ -157,10 +157,10 @@ ip=""
 while ( [ "${ip}" = "" ] || [ "${ip}" = "0.0.0.0" ] ) && [ "${count}" -lt "10" ]
 do
 	"${SLEEP}" 5
-	"${ECHO}" "${0} `${DATE}`: Attempting to get ip address of webserver ${webserver_name} "
-	ip="`"${get_server_public_ip_addresses_script}" ${webserver_name}`"
-	private_ip="`"${get_server_private_ip_addresses_script}" ${webserver_name}`"
-	count="`${EXPR} ${count} + 1`"
+	"${ECHO}" "${0} $(${DATE}): Attempting to get ip address of webserver ${webserver_name} "
+	ip=$("${get_server_public_ip_addresses_script}" ${webserver_name})
+	private_ip=$("${get_server_private_ip_addresses_script}" ${webserver_name})
+	count=$((count + 1))
 done
 
 if [ "${ip}" = "" ] || [ "${private_ip}" = "" ]
@@ -185,20 +185,20 @@ fi
 
 #We don't know how long the machine will take to configure and build but give it a good bit of time before we get impatient with it
 count="1"
-"${ECHO}" "${0} `${DATE}`: I am now going to attempt several times to see if the webserver ${server_instance_name} has completed its build process"
-"${ECHO}" "${0} `${DATE}`: This will may take as many as 100 attempts depending on how long the webserver takes to build"
+"${ECHO}" "${0} $("${DATE}"): I am now going to attempt several times to see if the webserver ${server_instance_name} has completed its build process"
+"${ECHO}" "${0} $("${DATE}"): This will may take as many as 100 attempts depending on how long the webserver takes to build"
 
 while [ "${count}" -lt "171" ] && [ "`${SSH} -q -p ${SSH_PORT} -i ${BUILD_KEY} ${OPTIONS} ${SERVER_USER}@${private_ip} "/usr/bin/test -f /home/${SERVER_USER}/runtime/WEBSERVER_READY && "${ECHO}" 'WEBSERVER_READY'"`" = "" ]
 do
 	"${SLEEP}" 5
-	"${ECHO}" "${0} `${DATE}`: Checking if I consider the webserver with ip address (${private_ip}) to have completed its build process this is attempt ${count}"
-	count="`${EXPR} ${count} + 1`"
+	"${ECHO}" "${0} $("${DATE}"): Checking if I consider the webserver with ip address (${private_ip}) to have completed its build process this is attempt ${count}"
+	count=$((count + 1))
 done
 
 if [ "${count}" = "171" ]
 then
-	"${ECHO}" "${0} `${DATE}`: A webserver has failed to build after being given a good go at succeeding"
-	"${ECHO}" "${0} `${DATE}`: webserver with ip address: ${ip} is being destroyed"
+	"${ECHO}" "${0} $("${DATE}"): A webserver has failed to build after being given a good go at succeeding"
+	"${ECHO}" "${0} $("${DATE}"): webserver with ip address: ${ip} is being destroyed"
 	"${terminate_server_script}" ${ip} ${CLOUDHOST}
 	"${KILL}" -TERM $$
 fi
@@ -207,7 +207,7 @@ fi
 #${HOME}/services/cloudhost/security/firewall/UpdateNativeFirewall.sh
 
 #If the DBaaS firewall needs to be updated to allow the IP address of our new webserver, this will do it
-if [ "`"${extract_config_value_script}" 'DATABASEINSTALLATIONTYPE'`" = "DBaaS" ]
+if [ "$("$extract_config_value_script" DATABASEINSTALLATIONTYPE)" = "DBaaS" ]
 then
 	"${adjust_d_baa_s_firewall_script}"
 fi
@@ -216,21 +216,21 @@ application_language_installed=""
 count1="1"
 while [ "${application_language_installed}" = "" ] && [ "${count1}" -lt "10" ]
 do
-	"${ECHO}" "${0} `${DATE}`: testing for application language installation on new webserver, this may take a few attempts this is attempt ${count}"
+	"${ECHO}" "${0} $("${DATE}"): testing for application language installation on new webserver, this may take a few attempts this is attempt ${count1}"
 	application_language_installed="`${SSH} -q -p ${SSH_PORT} -i ${BUILD_KEY} ${OPTIONS} ${SERVER_USER}@${private_ip} "/usr/bin/test -f "${install_application_language_script}" && "${ECHO}" 'APPLICATION_LANGUAGE'"`"
 	"${SLEEP}" 5
-	count1="`${EXPR} ${count1} + 1`"
+	count1=$((count1 + 1))
 done
 
 application_configuration_installed=""
 count1="1"
 while [ "${application_configuration_installed}" = "" ] && [ "${count1}" -lt "10" ]
 do
-	"${ECHO}" "${0} `${DATE}`: testing for application configuration installation on new webserver, this is attempt ${count}"
+	"${ECHO}" "${0} $("${DATE}"): testing for application configuration installation on new webserver, this is attempt ${count1}"
 	"${SSH}" -q -p ${SSH_PORT} -i ${BUILD_KEY} ${OPTIONS} ${SERVER_USER}@${private_ip}  "${SUDO} "${initialise_application_configuration_script}""
 	application_configuration_installed="`${SSH} -q -p ${SSH_PORT} -i ${BUILD_KEY} ${OPTIONS} ${SERVER_USER}@${private_ip} "/usr/bin/test -f /home/${SERVER_USER}/runtime/INITIAL_CONFIG_SET && "${ECHO}" 'INITIAL_CONFIG_SET'"`"
 	"${SLEEP}" 5
-	count1="`${EXPR} ${count1} + 1`"
+	count1=$((count1 + 1))
 done
 
 "${SSH}" -q -p ${SSH_PORT} -i ${BUILD_KEY} ${OPTIONS} ${SERVER_USER}@${private_ip}  "${SUDO} "${enforce_permissions_script}""
@@ -239,22 +239,22 @@ done
 failedonlinecheck="1"
 count="1"
 headfile="`"${select_head_file_script}"`"
-"${ECHO}" "${0} `${DATE}`: Have set the headfile for curl command to be ${headfile}"
-"${ECHO}" "${0} `${DATE}`: the full URL I am checking for is: https://${private_ip}:443/${headfile}"
-"${ECHO}" "${0} `${DATE}`: I expect this to take several attempts before the website is considered fully online"
+"${ECHO}" "${0} $("${DATE}"): Have set the headfile for curl command to be ${headfile}"
+"${ECHO}" "${0} $("${DATE}"): the full URL I am checking for is: https://${private_ip}:443/${headfile}"
+"${ECHO}" "${0} $("${DATE}"): I expect this to take several attempts before the website is considered fully online"
 
 while [ "${count}" -lt "171" ] && [ "${failedonlinecheck}" != "0" ]
 do
-	"${ECHO}" "${0} `${DATE}`: Peforming online checks using curl (attempt ${count}) for newly built webserver with ip address ${ip} and private ip address ${private_ip}"
+	"${ECHO}" "${0} $("${DATE}"): Peforming online checks using curl (attempt ${count}) for newly built webserver with ip address ${ip} and private ip address ${private_ip}"
 
 	if [ "${failedonlinecheck}" = "1" ]
 	then
-		if [ "`${CURL} -s -I --max-time 60 --insecure https://${private_ip}:443/${headfile} | ${GREP} -E 'HTTP.*200|HTTP.*301|HTTP.*302|HTTP.*303|200 OK|302 Found|301 Moved Permanently'`" = "" ]
+		if [ "$("${CURL}" -s -I --max-time 60 --insecure "https://${private_ip}:443/${headfile}" | "${GREP}" -E 'HTTP.*200|HTTP.*301|HTTP.*302|HTTP.*303|200 OK|302 Found|301 Moved Permanently')" = "" ]
 		then
-			"${ECHO}" "${0} `${DATE}`: Expecting ${private_ip} to be online, but can't reach it with curl yet....restarting webserver"
+			"${ECHO}" "${0} $("${DATE}"): Expecting ${private_ip} to be online, but can't reach it with curl yet....restarting webserver"
 			"${SSH}" -q -p ${SSH_PORT} -i ${BUILD_KEY} ${OPTIONS} ${SERVER_USER}@${private_ip}  "${SUDO} "${restart_webserver_script}""
 			"${SLEEP}" 5
-			count="$((count + 1))"
+			count=$((count + 1))
 		else
 			"${ECHO}" "${0} $(${DATE}): a new webserver with ip address:${ip} is online that's wicked..."
 			failedonlinecheck="0"
@@ -265,10 +265,10 @@ done
 if [ "${count}" != "171" ] && [ "${failedonlinecheck}" = "0" ]
 then
 	count="0"
-	while [ "${count}" -lt "12" ] && [ "`"${double_check_config_script}" ${private_ip}`" = "not ok" ]
+	while [ "${count}" -lt 12 ] && [ "$("$double_check_config_script" "${private_ip}")" = "not ok" ]
 	do
 		"${SLEEP}" 10
-		count="`${EXPR} ${count} + 1`"
+		count=$((count + 1))
 	done
 	if [ "${count}" = "12" ]
 	then
@@ -284,13 +284,13 @@ then
 	fi
 elif [ "${failedonlinecheck}" = "1" ]
 then
-	"${ECHO}" "${0} `${DATE}`: webserver with ip address: ${ip} failed its online check"
-	"${ECHO}" "${0} `${DATE}`: webserver with ip address: ${ip} is being destroyed"
+	"${ECHO}" "${0} $("${DATE}"): webserver with ip address: ${ip} failed its online check"
+	"${ECHO}" "${0} $("${DATE}"): webserver with ip address: ${ip} is being destroyed"
 	"${terminate_server_script}" ${ip} ${CLOUDHOST}
 fi
 
 #If we are here then we haven't stalled so we can clean that up also if we need to
-"${ECHO}" "${0} $(${DATE}): This build hasn't stalled, so, removing file ${HOME}/runtime/POTENTIAL_STALLED_BUILD:${ip}"
+"${ECHO}" "${0} $("${DATE}"): This build hasn't stalled, so, removing file ${HOME}/runtime/POTENTIAL_STALLED_BUILD:${ip}"
 if [ -f ${HOME}/runtime/POTENTIAL_STALLED_BUILD:${ip} ]
 then
 	"${RM}" ${HOME}/runtime/POTENTIAL_STALLED_BUILD:${ip}
