@@ -157,7 +157,7 @@ set -e
 
 if [ "${vpc_status}" -eq 0 ] && [ -n "${response_vpc}" ]
 then
-	vpc_id="$(printf '%s\n' "${response_vpc}" | "${JQ}" -r --arg lbl "${VPC_NAME}" '.[] | select((.label // "") == $lbl) | .id' | "${HEAD}" -n 1)"
+	vpc_id="$("${PRINTF}" '%s\n' "${response_vpc}" | "${JQ}" -r --arg lbl "${VPC_NAME}" '.[] | select((.label // "") == $lbl) | .id' | "${HEAD}" -n 1)"
 else
 	"${ECHO}" "Error: Failed to retrieve Linode VPC list for region '${region}'." >&2
 	exit 1
@@ -184,7 +184,7 @@ then
 
 	if [ "${create_vpc_status}" -eq 0 ] && [ -n "${response_create_vpc}" ]
 	then
-		vpc_id="$(printf '%s\n' "${response_create_vpc}" | "${JQ}" -r '.id // empty' | "${HEAD}" -n 1)"
+		vpc_id="$("${PRINTF}" '%s\n' "${response_create_vpc}" | "${JQ}" -r '.id // empty' | "${HEAD}" -n 1)"
 
 		if [ -z "${vpc_id}" ] || [ "${vpc_id}" = "null" ]
 		then
@@ -195,7 +195,7 @@ then
 
 			if [ "${refresh_status}" -eq 0 ] && [ -n "${response_vpc_refresh}" ]
 			then
-				vpc_id="$(printf '%s\n' "${response_vpc_refresh}" | "${JQ}" -r --arg lbl "${VPC_NAME}" '.[] | select((.label // "") == $lbl) | .id' | "${HEAD}" -n 1)"
+				vpc_id="$("${PRINTF}" '%s\n' "${response_vpc_refresh}" | "${JQ}" -r --arg lbl "${VPC_NAME}" '.[] | select((.label // "") == $lbl) | .id' | "${HEAD}" -n 1)"
 			else
 				"${ECHO}" "Error: Network request failed during VPC landscape refresh." >&2
 				exit 1
@@ -220,7 +220,7 @@ set -e
 
 if [ "${subnet_status}" -eq 0 ] && [ -n "${response_subnet}" ]
 then
-	subnet_id="$(printf '%s\n' "${response_subnet}" | "${JQ}" -r --arg lbl "adt-subnet" '.[] | select((.label // "") == $lbl) | .id' | "${HEAD}" -n 1)"
+	subnet_id="$("${PRINTF}" '%s\n' "${response_subnet}" | "${JQ}" -r --arg lbl "adt-subnet" '.[] | select((.label // "") == $lbl) | .id' | "${HEAD}" -n 1)"
 else
 	"${ECHO}" "Error: Failed to list subnets for VPC ID '${vpc_id}'." >&2
 	exit 1
@@ -236,7 +236,7 @@ password_token="${EMERGENCY_PASSWORD:-none}"
 parameter_payload="${password_token} ${region} ${image} ${server_size} ${server_name} ${firewall_id} ${subnet_id} ${user_data_path}"
 
 set +e
-response_instance="$(printf '%s\n' "${parameter_payload}" | "${create_instance_script}")"
+response_instance="$("${PRINTF}" '%s\n' "${parameter_payload}" | "${create_instance_script}")"
 create_status="$?"
 set -e
 
