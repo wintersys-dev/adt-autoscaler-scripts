@@ -145,7 +145,7 @@ then
 		[ -z "${existing_ip}" ] && continue
 		if ! printf '%s\n' ${multi_region_ips} | "${GREP}" -qxF "${existing_ip}"
 		then
-			escaped_ip="$(printf '%s' "${existing_ip}" | "${SED}" -e 's/[\\.*^$[\]/]/\\&/g')"
+			escaped_ip="$("${PRINTF}" '%s' "${existing_ip}" | "${SED}" -e 's/[\\.*^$[\]/]/\\&/g')"
 			"${SED}" -i "/^${escaped_ip}$/d" "${ip_list_file}"
 			modified="yes"
 		fi
@@ -225,7 +225,7 @@ then
 	exit "${exit_code}"
 fi
 
-printf '%s\n' ${ip_addresses} > "${ip_list_file}"
+"${PRINTF}" '%s\n' ${ip_addresses} > "${ip_list_file}"
 
 "${ECHO}" "Success: DBaaS firewall allow list updated for database ${database_id}."
 exit 0
