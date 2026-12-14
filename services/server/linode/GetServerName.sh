@@ -71,7 +71,7 @@ fi
 
 server_ip="${1}"
 
-if ! printf '%s\n' "${server_ip}" | "${GREP}" -Eq '^([0-9]{1,3}\.){3}[0-9]{1,3}$'
+if ! "${PRINTF}" '%s\n' "${server_ip}" | "${GREP}" -Eq '^([0-9]{1,3}\.){3}[0-9]{1,3}$'
 then
 	"${ECHO}" "Error: Invalid IPv4 address format '${server_ip}'." >&2
 	exit 1
@@ -132,7 +132,7 @@ then
 	exit 1
 fi
 
-output="$(printf '%s\n' "${response}" | "${JQ}" -r --arg ip "${server_ip}" '.[] | select((.ipv4 // [])[] == $ip) | .label' | "${HEAD}" -n 1)"
+output="$("${PRINTF}" '%s\n' "${response}" | "${JQ}" -r --arg ip "${server_ip}" '.[] | select((.ipv4 // [])[] == $ip) | .label' | "${HEAD}" -n 1)"
 
 if [ -z "${output}" ]
 then
