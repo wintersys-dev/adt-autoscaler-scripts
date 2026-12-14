@@ -108,8 +108,8 @@ then
 	"${MKDIR}" -p ${HOME}/logs/build_webserver
 fi
 
-log_file="webserver_out_$(${DATE} | ${SED} 's/ //g')
-err_file="webserver_err_$(${DATE} | ${SED} 's/ //g')
+log_file="webserver_out_$(${DATE} | ${SED} 's/ //g')"
+err_file="webserver_err_$(${DATE} | ${SED} 's/ //g')"
 
 "${ECHO}" "Log file is at: ${HOME}/logs/build_webserver/${log_file}"
 "${ECHO}" "Error file is at: ${HOME}/logs/build_webserver/${err_file}"
