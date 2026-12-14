@@ -122,7 +122,7 @@ set -e
 
 if [ "${list_status}" -eq 0 ] && [ -n "${response}" ]
 then
-	output="$(printf '%s\n' "${response}" | "${JQ}" -r --arg search "${server_type}" '[.[] | select((.label // "") | contains($search))] | length')"
+	output="$("${PRINTF}" '%s\n' "${response}" | "${JQ}" -r --arg search "${server_type}" '[.[] | select((.label // "") | contains($search))] | length')"
 
 	if [ -z "${output}" ]
 	then
