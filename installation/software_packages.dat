@@ -5,14 +5,11 @@
 #clamdscan 
 elinks 
 #build-essential  
-fail2ban 
+#fail2ban 
 #python3 
 #python3-venv 
 #python3-pip 
-lynx 
-rclone 
+lynx  
 unzip 
-s3cmd 
 shellcheck 
-#ufw 
 w3m 
