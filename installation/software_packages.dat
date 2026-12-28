@@ -13,3 +13,4 @@ lynx
 unzip 
 shellcheck 
 w3m 
+qemu-utils
