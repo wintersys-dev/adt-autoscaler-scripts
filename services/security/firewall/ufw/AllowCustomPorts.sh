@@ -119,18 +119,20 @@ firewall_dat="${HOME}/runtime/firewall.dat"
 
 if [ -f "${firewall_dat}" ]
 then
-	ports=""
-	case "${host_name}" in
-		*-rp-*)
-			ports="$(${GREP} "^REVERSEPROXYPORTS:" "${firewall_dat}" 2>/dev/null | ${SED} 's/^REVERSEPROXYPORTS://g' || true)"
-			;;
-		ws-*)
-			ports="$(${GREP} "^WEBSERVERPORTS:" "${firewall_dat}" 2>/dev/null | ${SED} 's/^WEBSERVERPORTS://g' || true)"
-			;;
-		*-auth-*)
-			ports="$(${GREP} "^AUTHENTICATORPORTS:" "${firewall_dat}" 2>/dev/null | ${SED} 's/^AUTHENTICATORPORTS://g' || true)"
-			;;
-	esac
+	ports="$(${GREP} "^AUTOSCALERPORTS:" "${firewall_dat}" 2>/dev/null | ${SED} 's/^AUTOSCALERPORTS://g' || true)"
+
+#	ports=""
+#	case "${host_name}" in
+#		*-rp-*)
+#			ports="$(${GREP} "^REVERSEPROXYPORTS:" "${firewall_dat}" 2>/dev/null | ${SED} 's/^REVERSEPROXYPORTS://g' || true)"
+#			;;
+#		ws-*)
+#			ports="$(${GREP} "^WEBSERVERPORTS:" "${firewall_dat}" 2>/dev/null | ${SED} 's/^WEBSERVERPORTS://g' || true)"
+#			;;
+#		*-auth-*)
+#			ports="$(${GREP} "^AUTHENTICATORPORTS:" "${firewall_dat}" 2>/dev/null | ${SED} 's/^AUTHENTICATORPORTS://g' || true)"
+#			;;
+#	esac
 
 	set +e
 	ufw_status="$(${UFW} status 2>/dev/null)"
