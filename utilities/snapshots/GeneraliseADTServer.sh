@@ -1,6 +1,6 @@
 #!/bin/sh
-#: Name:        GeneraliseADTAutoscaler.sh
-#: Path:        utilities/snapshots/GeneraliseADTAutoscaler.sh
+#: Name:        GeneraliseADTServer.sh
+#: Path:        utilities/snapshots/GeneraliseADTServer.sh
 #: Purpose:     Hardens and scrubs a Wintersys ADT Autoscaler node into a safe, credential-free
 #:              golden image. Wipes cloud CLI/API tokens, S3/datastore credentials, WireGuard keys,
 #:              SSH keys/users, runtime state, marks /etc/wintersys-golden-image, and zero-fills free space.
@@ -8,7 +8,7 @@
 #: Date:        01/01/2027
 #: Version:     1.0
 #:
-#: Usage:       GeneraliseADTAutoscaler.sh [--yes] [--poweroff]
+#: Usage:       GeneraliseADTServer.sh [--yes] [--poweroff]
 set -eu
 umask 022
 
